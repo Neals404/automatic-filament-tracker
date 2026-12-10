@@ -5,6 +5,7 @@ window.store=(()=>{
  const now=()=>new Date().toISOString();
  async function request(file,body){
    const response=await fetch(base+file+(body?'':'?ref=main'),{cache:'no-store',redirect:'error',credentials:'omit',method:body?'PUT':'GET',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},body:body&&JSON.stringify(body)});
+   if(file==='QUEUE.md'&&[409,422].includes(response.status))throw Error('Queue changed or GitHub rejected this edit. Check the latest order and try again.');
    if(!response.ok)throw Error(([409,422].includes(response.status)?'Stock changed or GitHub rejected the edit. Refresh before retrying.':'GitHub '+response.status+'. Check your tracker token and repository access.'));
    return response.json()
  }
@@ -20,7 +21,10 @@ window.store=(()=>{
    return {sha:r.sha,data:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r.content),c=>c.charCodeAt(0))))}
  }
  function encode(value){
-   let bytes=new TextEncoder().encode(JSON.stringify(value,null,2)+'\n'),s='';
+   return encodeText(JSON.stringify(value,null,2)+'\n')
+ }
+ function encodeText(text){
+   let bytes=new TextEncoder().encode(text),s='';
    for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));
    return btoa(s)
  }
@@ -84,5 +88,14 @@ window.store=(()=>{
      d.onclose=()=>{d.remove();resolve()};d.showModal()
    })
  }
- return {load,save,connect}
+ async function getQueue(){
+   const r=await request('QUEUE.md');
+   if(r.encoding!=='base64')throw Error('Cannot read the print queue.');
+   return {sha:r.sha,text:new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(r.content),c=>c.charCodeAt(0)))}
+ }
+ async function putQueue(sha,text){
+   const r=await request('QUEUE.md',{message:'Update print queue',branch:'main',sha,content:encodeText(text)});
+   return {sha:r.content.sha,text}
+ }
+ return {load,save,connect,getQueue,putQueue}
 })();
