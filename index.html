@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ToQdt81hB7QUf01OcFiSdScRgc1ONrTnhMeMEfWNNKc='; connect-src https://api.github.com; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fcfcfa"><title>Automatic Filament Tracker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f9fb;color:#19202e;font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--blue:#254fee;--muted:#626e7e;--line:#dee2e9}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);border-radius:9px;background:white;font-weight:600;font-size:14px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}button:hover{background:#f0f3f9}button:disabled{opacity:.5;cursor:default}button.primary{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 2px 5px #1637ab26}button.primary:hover{background:#163dc9}button.plain{border-color:transparent;background:transparent;color:var(--muted)}button.plain:hover{background:#eef1f7;color:#161b27}svg{vertical-align:middle;flex:none}header{background:white;border-bottom:1px solid var(--line)}.wrap{max-width:1160px;margin:auto;padding:0 32px}.flex,.actions{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.bar{min-height:70px}.logo{font-size:25px;letter-spacing:-1.3px;font-weight:800;gap:9px;margin-right:24px}nav{display:flex;align-self:stretch;gap:18px}nav button{border:none;border-bottom:3px solid transparent;border-radius:0;padding:3px 6px 0;color:var(--muted)}nav button.active{color:var(--blue);border-color:currentColor}.right{margin-left:auto}.status{font-size:12px;color:var(--muted)}.status:before{content:'';display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#929ba7}.status.ok:before{background:#189763}.heading{margin:34px 0 23px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.35px;line-height:1.22}h2{font-size:21px;letter-spacing:-.65px}h3{font-size:18px;letter-spacing:-.35px}p,small,.muted{color:var(--muted)}.heading p{margin-top:5px}.locations,.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.locations button{white-space:normal;justify-content:flex-start;text-align:left;border-radius:14px;padding:16px 19px;gap:15px;font-size:17px;letter-spacing:-.25px}.locations small{display:block;font-size:13px;font-weight:400;letter-spacing:0}.locations button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:#eff4ff}.dot{border:1px solid #c4cad3;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;color:white}.locations [aria-pressed=true] .dot{background:var(--blue);border-color:var(--blue)}.panel{border:1px solid var(--line);border-radius:16px;background:white;box-shadow:0 2px 5px #18203304;overflow:hidden;margin-top:20px}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:21px 0}.stat{padding:0 25px;border-left:1px solid var(--line)}.stat:first-child{border:none}.label{display:flex;align-items:center;gap:8px;color:#515d70;font-weight:500;font-size:14px}.number{font-size:30px;font-weight:650;letter-spacing:-1px;line-height:1.2;margin-top:8px;font-variant-numeric:tabular-nums}.number small{font-weight:500;font-size:16px;letter-spacing:0}.number .hint{font-size:12px;margin-left:8px}.toolbar{padding:19px 23px;border-bottom:1px solid #e9ecf1}.toolbar .actions{gap:8px}.search{position:relative}.search svg{position:absolute;left:12px;top:11px;color:var(--muted)}input,select{font-size:14px;border:1px solid #d5dae3;border-radius:9px;background:white;padding:9px 12px;width:100%;min-width:0}.search input{padding-left:38px;width:215px}.toolbar select{width:auto;max-width:150px}.empty{text-align:center;padding:26px 20px 38px}.art{width:285px;max-width:100%;display:block;margin:0 auto 5px}.empty h3{font-size:21px}.empty p{margin:6px auto 18px;font-size:14px;max-width:370px}.row{padding:16px 22px;border-bottom:1px solid #edf0f4;display:grid;grid-template-columns:minmax(160px,1.4fr) 1fr 1fr auto;gap:12px;align-items:center}.row:last-child{border:0}.row strong,.entry{overflow-wrap:anywhere}.row small{display:block}.chip{font-size:12px;background:#ebf8f1;color:#11774c;border-radius:20px;padding:5px 10px;width:max-content;font-weight:600}.critical{background:#fff4db;color:#945800}.reorder{background:#ffebed;color:#bc243b}.row .actions{gap:5px}.icon{padding:9px}.entry{padding:17px 23px;border-bottom:1px solid #edf0f4}.entry:last-child{border:0}.entry small{display:block;margin-top:4px}footer{padding:20px 0 36px;font-size:13px;color:var(--muted)}dialog{width:min(460px,94vw);padding:23px;border:none;border-radius:18px;color:inherit;box-shadow:0 20px 80px #111a3340}dialog::backdrop{background:#121a2966}form{display:grid;gap:15px;margin-top:15px}form label{display:grid;gap:5px;font-size:13px;font-weight:600}form input,form select{font-weight:400;font-size:16px}input[type=color]{height:44px;padding:4px}dialog .actions{justify-content:flex-end;flex-wrap:wrap}.danger{color:#b52232}.error{margin:12px 0;border-radius:8px;background:#fff0ef;color:#942633;padding:12px;overflow-wrap:anywhere}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:11px 18px;color:white;background:#182233;border-radius:10px;z-index:2}.compact{display:none}[hidden]{display:none!important}:focus-visible{outline:3px solid #779dff;outline-offset:2px}
+@media(max-width:850px){.wrap{padding:0 20px}.stat{padding:0 15px}.number .hint{display:block;margin:3px 0 0}.status{display:none}.row{grid-template-columns:1.3fr .7fr .8fr auto}.row .wide{display:none}.bar{gap:5px}}
+@media(max-width:660px){.wrap{padding:0 15px}.bar{flex-wrap:wrap;padding-top:10px;gap:4px}.logo{margin-right:0;font-size:23px}nav{order:3;width:100%;height:43px}nav button{flex:1}.wide{display:none}.compact{display:inline}.heading{margin:22px 0 17px}.heading p{font-size:13px}.heading button{padding:9px 12px}.locations{gap:9px}.locations button{position:relative;padding:12px;gap:5px;align-items:flex-start;flex-direction:column;font-size:15px}.locations button>svg{width:33px;height:33px}.dot{position:absolute;right:10px;top:10px}.panel{margin-top:13px;border-radius:13px}.stats{grid-template-columns:1fr 1fr;padding:0}.stat{padding:12px 15px}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}.number{font-size:25px;margin-top:4px}.number .hint{display:inline;margin-left:6px;font-size:11px}.label{font-size:13px}.toolbar{align-items:stretch;flex-direction:column;gap:10px;padding:14px}.toolbar .search{flex:1;min-width:0}.search input{width:100%;font-size:16px}.toolbar select{max-width:118px}.empty{padding:14px 14px 25px}.art{width:215px}.row{grid-template-columns:minmax(0,1fr) auto;padding:14px}.row .actions,.weight{justify-self:end}.entry{padding:14px}.pair{gap:10px}footer{font-size:12px}.heading .primary{align-self:flex-start}}
+.logo{font-size:19px;line-height:1.12;letter-spacing:-.65px;gap:10px}.logo span{max-width:245px}
+body{background:#f5f7fb;color:#182236}.wrap{max-width:1200px}.bar{min-height:76px}
+#landing{margin:36px auto 0}.hero{background:radial-gradient(ellipse at 79% 83%,#47639b88,transparent 55%),linear-gradient(122deg,#0e182e,#182952);border-radius:22px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:58px 4.5%;color:white;isolation:isolate;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.2;background-image:linear-gradient(#94aff861 1px,transparent 1px),linear-gradient(90deg,#94aff861 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,transparent,#000)}
+.hero .art{width:100%;margin:0;filter:drop-shadow(0 18px 10px #0005)}.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:750;text-transform:uppercase;color:#a8c6ff}
+.hero h1{font-size:clamp(39px,5.3vw,70px);line-height:1.02;letter-spacing:-.055em;margin:17px 0}
+.hero p{color:#d0dcf4;max-width:425px;font-size:17px;line-height:1.55}
+.hero .actions{margin:26px 0 0;flex-wrap:wrap}.hero button{padding:13px 18px;border-radius:11px}.hero .primary{background:#345fff}.hero .primary:hover{background:#234ce2}.hero #demo{background:#ffffff0d;color:white;border-color:#ffffff57}.hero #demo:hover{background:#ffffff26}
+.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0 0}.guide article{background:white;border-radius:16px;border:1px solid var(--line);padding:24px}.guide h3{margin:18px 0 6px}.guide p{font-size:14px;line-height:1.6}.symbol{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#254fee;background:#edf2ff}.guide article:last-child .symbol{color:#b22a43;background:#fff0f2}
+#sample{padding:10px 14px;background:#e4ecff;color:#193d98;border-radius:12px;margin:18px 0 0;font-weight:600}.shopping{margin:22px 0 30px}.shopping h2{display:flex;gap:10px;align-items:center}.shopping p{margin:5px 0 12px;font-size:13px}.shopping .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,312px),1fr));gap:10px}.alertItem{white-space:normal;text-align:left;justify-content:flex-start;gap:13px;border-radius:14px;padding:15px;border-left:4px solid #e7a014}.alertItem.urgent{border-left-color:#dc3548}.alertItem .desc{min-width:0;overflow-wrap:anywhere}.alertItem small{display:block;font-size:13px;font-weight:400;margin-top:4px}.alertItem .amount{text-align:right;white-space:nowrap;font-size:19px;margin-left:auto}.amount .chip{display:block;margin:2px 0 0 auto;padding:2px 9px}.row:focus{outline:3px solid #4664ff;outline-offset:-4px;background:#f0f5ff}.row{scroll-margin:20vh}.clearStock{color:#176544;background:#e4f4eb;border-radius:12px;padding:12px 17px;margin-bottom:24px}.sample .row .actions,.sample #add{display:none}.sample .row{grid-template-columns:1.5fr 1fr auto}
+#syncNote{font-size:13px;color:#4c5b73;margin:16px 0}#syncNote.warn{background:#fff3d3;color:#77500d;border-radius:10px;padding:11px 14px}
+@media(max-width:940px){.logo span{max-width:150px}.logo{font-size:16px;margin-right:0}.hero{padding:36px 4%}.guide{gap:10px}.guide article{padding:18px}}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding:29px 24px 15px}.hero h1{font-size:clamp(37px,9vw,57px)}.hero p{font-size:15px}.hero .art{width:min(360px,100%);margin:24px auto 0}.guide{grid-template-columns:1fr;margin-top:14px}.guide article{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}.guide h3{margin:0}.guide p{grid-column:2}.symbol{grid-row:1/3}.hero .actions{gap:9px;margin-top:19px}.hero button{padding:10px 12px}#landing{margin-top:20px}.bar{padding:12px 0}.logo{font-size:16px}.logo span{max-width:144px}#connect{margin-left:auto;padding:9px}.sample .row{grid-template-columns:minmax(0,1fr) auto}.shopping{margin-bottom:20px}.shopping h2{font-size:19px}.alertItem{padding:12px;gap:7px}.alertItem svg{width:40px}.alertItem .amount{font-size:16px}.shopping .cards{gap:8px}.bar nav{order:3;width:100%;height:43px;justify-content:center}}
+@media(max-width:380px){.logo span{max-width:118px}.logo{font-size:14px;gap:5px}#connect svg{display:none}.hero{padding:23px 17px 12px}}
+</style></head>
+<body>
+<header><div class="wrap flex bar"><div class="logo flex"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#254fee"/><g transform="rotate(-30 18 18)" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M8 8v20M28 8v20M12.8 12v12M18 12v12M23.2 12v12M8 12h20M8 24h20"/></g></svg><span>Automatic Filament Tracker</span></div><nav><button id="inventory" class="active" data-icon="grid">Inventory</button><button id="activity" data-icon="clock">Activity</button></nav><span id="status" class="status right" role="status">Loading</span><button class="plain icon" id="refresh" data-icon="refresh" title="Refresh inventory" aria-label="Refresh inventory"></button><button id="connect" data-icon="github">GitHub sync</button></div></header>
+<main class="wrap">
+<div id="error" role="alert" hidden class="error"></div>
+<section id="landing">
+<div class="hero"><div><div class="eyebrow">Bambu Lab &nbsp; / &nbsp; P1S + H2D</div>
+<h1>Automatic<br>Filament Tracker</h1>
+<p>Track grams at both locations. Each matching print updates your balance, and the colours you need to reorder rise to the top.</p>
+<div class="actions"><button class="primary" id="startSync" data-icon="github">Connect GitHub</button><button id="demo">Try demo</button></div></div><div id="heroArt"></div></div>
+<div class="guide">
+<article><span class="symbol" id="g1"></span><h3>Count each location</h3><p>Enter the grams on hand for each material and colour. Neal’s P1S and the R&amp;D H2D have separate inventories.</p></article>
+<article><span class="symbol" id="g2"></span><h3>Track print usage</h3><p>The laptop sync imports completed jobs. Matching prints deduct estimated grams automatically. Uncertain matches go to review.</p></article>
+<article><span class="symbol" id="g3"></span><h3>Know when to order</h3><p>Balances below 400 g appear at the top. Below 150 g, the tracker flags the colour for reorder.</p></article>
+</div></section>
+<div id="dashboard" hidden>
+<div class="flex between" id="sample" hidden><span>Demo · Sample balances only</span><button id="leave">Exit demo</button></div>
+<div id="syncNote" hidden></div>
+<section id="shopping" aria-label="Low stock across both locations"></section>
+<div class="heading flex between"><div><h1 id="title">Filament inventory</h1><p id="sub">Track materials across both printer locations.</p></div><button id="add" class="primary" data-icon="plus" disabled><span class="wide">Add filament</span><span class="compact">Add</span></button></div>
+
+<div id="locations" class="locations" role="group" aria-label="Printer location"></div>
+<section id="stats" class="stats panel" aria-label="Location totals" hidden></section>
+<section id="reviews" class="panel" hidden></section>
+<section class="panel"><div class="toolbar flex between"><h2 id="listTitle">Filaments</h2><div class="actions" id="filters"><div class="search"><span id="lens"></span><input type="search" id="search" aria-label="Search filaments" placeholder="Search filaments"></div><select id="filter" aria-label="Filter by stock level"><option value="">All stock</option><option value="reorder">Reorder</option><option value="critical">Critical</option><option value="healthy">In stock</option></select></div></div><div id="list"><div class="empty">Loading inventory…</div></div></section>
+</div><footer class="flex"><span id="info"></span>Stock is measured in grams. Low stock appears first.</footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="flex between"><h2 id="modalTitle"></h2><button id="close" class="plain icon" data-icon="x" aria-label="Close"></button></div><form id="form"></form><div role="alert" id="formError" class="error" hidden></div></dialog><div id="toast" role="status" class="toast" hidden></div>
+<script src="calc.js"></script><script src="sync.js"></script>
+<script>
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const paths={grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2',github:'M9 21v-3c-4 1-4-2-6-2m12 5v-4c0-1-.3-1.6-.8-2 3-.3 5.8-1.4 5.8-6a5 5 0 0 0-1.3-3.4c.2-1 .2-2.3-.2-3.5-1.3 0-2.9.8-4 1.5a13 13 0 0 0-5 0c-1.2-.8-2.8-1.5-4-1.5-.5 1.1-.5 2.5-.2 3.5A5 5 0 0 0 4 9c0 4.6 2.8 5.7 5.8 6-.5.4-.8 1-.8 2v1',plus:'M12 5v14M5 12h14',refresh:'M20 10a8 8 0 1 0-.4 6M20 4v6h-6',search:'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14M15 15l6 6',check:'M5 12l5 5L19 7',weight:'M5 8h14l3 13H2zM12 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6',spool:'M2 3v18M22 3v18M2 6h20M2 18h20M7 6v12M12 6v12M17 6v12',alert:'M12 3 2 21h20zM12 10v4m0 3v.1',cart:'M2 4h3l3 12h11l2-8H6m4 12v.1m8-.1v.1',edit:'M4 16 16 4l4 4-12 12H4zM14 6l4 4',x:'M5 5l14 14M5 19 19 5',move:'M3 7h17l-4-4m4 4-4 4M21 17H4l4 4m-4-4 4-4',info:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 11v5m0-9v.1'};
+const icon=(k,n=18,c='currentColor')=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`;
+document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)));$('lens').innerHTML=icon('search');$('info').innerHTML=icon('info',16);
+const names={neal:'Neal’s printer',rnd:'R&D'},models={neal:'P1S',rnd:'H2D'};
+function printer(r){return `<svg aria-hidden="true" width="48" height="48" viewBox="0 0 52 52" fill="#dce1e9" stroke="#263244" stroke-width="1.5" stroke-linejoin="round"><path d="M6 8l7-4h33v39l-7 5H6z"/><path d="M39 8l7-4v39l-7 5" fill="#7e8998"/><path d="M6 8h33v40H6z" fill="${r?'#e1e6ed':'#525e70'}"/><path d="M10 16h25v27H10z" fill="#222d3c"/><path d="M12 18h21v22H12z" fill="#758599"/><path d="M12 36h21M14 20h17M16 20v15m13-15v15"/><path d="M19 20h7v6h-7z" fill="#f1f4fa"/><path d="M22 26v2"/><path d="M18 35v-4h9v4" fill="#6189ff"/><rect x="${r?17:10}" y="9" width="${r?12:8}" height="5" rx="1" fill="#27384c"/><path d="M${r?19:12} 11.5h4" stroke="#ace4ff"/></svg>`}
+// Project circular flanges and individual windings on the same oblique axis.
+let serial=0;
+function reel(hex){
+ const id='r'+(++serial),c=/^#[0-9a-f]{6}$/i.test(hex)?hex:'#3863f5',g=k=>'url(#'+id+k+')';
+ const el=(x,r,fill,stroke='none',w=1)=>`<ellipse cx="${x}" cy="0" rx="${r*.56}" ry="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+ const grad=(k,stops)=>`<linearGradient id="${id+k}" x2="0.16" y2="1">${stops.map(([o,v,a=1])=>`<stop offset="${o}" stop-color="${v}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
+ const flange=x=>el(x+3, 50,g('edge'),'#161b26',.8)+el(x,50,g('face'),'#59616d',.8);
+ return `<defs>${grad('face',[[0,'#717884'],[.23,'#414853'],[.63,'#252a35'],[1,'#13151e']])}${grad('edge',[[0,'#bdc2cb'],[.18,'#343948'],[.35,'#777f8e'],[.6,'#343846'],[1,'#080b13']])}${grad('shade',[[0,'#04091a',.3],[.08,'#fff',.12],[.24,'#fff',.42],[.38,'#fff',.02],[.7,'#000',.12],[.93,'#000',.53],[1,'#000',.24]])}</defs>`+flange(53)+
+ `<path d="M0-43H53a24.08 43 0 0 1 0 86H0Z" fill="${c}"/>`+
+ Array.from({length:39},(_,i)=>`<path d="M${i*1.36+1}-43a24.08 43 0 0 1 0 86" fill="none" stroke="#090916" stroke-opacity=".36" stroke-width=".64"/><path d="M${i*1.36+.5}-43a24.08 43 0 0 1 0 86" fill="none" stroke="#fff" stroke-opacity=".29" stroke-width=".38"/>`).join('')+
+ `<path d="M0-43H53a24.08 43 0 0 1 0 86H0Z" fill="${g('shade')}"/>`+flange(0)+el(0,46,'none','#8d96a333',1.5)+el(0,41,'none','#0e142055',1)+el(0,21,g('edge'),'#101420',1.2)+el(0,15,'#090b12','#969da6',.75)+el(2,12,'#111622')+
+ [0,120,240].map(a=>`<g transform="scale(.56 1) rotate(${a})"><path d="M-13-30Q0-36 13-30" stroke="${c}" stroke-width="5" stroke-linecap="round" fill="none"/><circle cy="44" r="1.8" fill="#10131c"/></g>`).join('');
+}
+function art(){return `<svg class="art" viewBox="0 0 340 163" aria-hidden="true"><defs><filter id="shadow" x="-50%" width="200%" y="-100%" height="300%"><feGaussianBlur stdDeviation="5"/></filter></defs><g fill="#151d37" opacity=".22" filter="url(#shadow)"><ellipse cx="81" cy="120" rx="53" ry="8"/><ellipse cx="255" cy="120" rx="54" ry="8"/><ellipse cx="167" cy="142" rx="65" ry="9"/></g><g transform="translate(58 70) rotate(-15) scale(.91)">${reel('#ff7845')}</g><g transform="translate(231 69) rotate(-15) scale(.91)">${reel('#ffbf22')}</g><g transform="translate(135 92) rotate(-15) scale(1.14)">${reel('#2455ff')}</g></svg>`}
+let state=null,loc=sessionStorage.getItem('location')==='rnd'?'rnd':'neal',activity=false,busy=false,timer;
+const fmt=n=>Number(n).toLocaleString(undefined,{maximumFractionDigits:3}),tier=n=>n<150?'reorder':n<400?'critical':'healthy',labels={reorder:'Reorder',critical:'Critical',healthy:'In stock'},date=s=>new Date(s).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
+function error(id,msg=''){$(id).textContent=msg;$(id).hidden=!msg}
+function toast(msg){clearTimeout(timer);error('toast',msg);timer=setTimeout(()=>error('toast'),2500)}
+const demo=()=>state?.mode==='Demo';
+$('heroArt').innerHTML=art();
+['spool','refresh','cart'].forEach((k,i)=>$('g'+(i+1)).innerHTML=icon(k,23));
+$('startSync').onclick=()=>refresh(true);
+$('demo').onclick=()=>{
+ if(busy)return;
+ state={mode:'Demo',review:[],items:[
+ ['neal','PLA','Cobalt','#2455ff',93],['neal','TPU','Graphite','#25262c',630],['neal','ABS','Cloud','#ebebee',812],
+ ['rnd','PETG','Amber','#ffb60e',270],['rnd','PLA','Coral','#ff5938',128],['rnd','PC','Slate','#687781',960]
+ ].map(([location,material,color,hex,grams],id)=>({location,material,color,hex,grams,id:String(id),brand:'Sample'})),
+ events:['neal','rnd'].map((location,i)=>({location,at:new Date(Date.now()-(i+1)*3600000).toISOString(),text:i?'Sample print · Estimated use 42 g PLA Coral':'Sample print · Estimated use 37 g PLA Cobalt'}))};
+ loc='neal';activity=false;clear();error('error');reflect();lock(false)
+};
+$('leave').onclick=()=>{if(!busy){state=null;activity=false;clear();reflect();lock(false)}};
+function shopping(){
+ const low=state.items.filter(i=>i.grams<400).sort((a,b)=>a.grams-b.grams);
+ const box=$('shopping');
+ if(!low.length){box.innerHTML=state.items.length?'<div class="clearStock">'+icon('check')+' All tracked colours have at least 400 g remaining.</div>':'';return}
+ box.innerHTML='<div class="shopping"><h2>'+icon('cart',23)+' Low stock · Both locations</h2><p>Reorder below 150 g · Critical from 150 g to under 400 g. Select a colour to view its stock.</p><div class="cards">'+low.map(i=>`<button class="alertItem ${i.grams<150?'urgent':''}" data-jump="${esc(i.id)}"><svg aria-hidden="true" width="51" height="51" viewBox="-40 -65 130 122"><g transform="rotate(-12)">${reel(i.hex)}</g></svg><span class="desc">${esc(i.material)} · ${esc(i.color)}<small>${names[i.location]} · ${models[i.location]}${i.brand?' · '+esc(i.brand):''}</small></span><span class="amount">${fmt(i.grams)} g<span class="chip ${tier(i.grams)}">${labels[tier(i.grams)]}</span></span></button>`).join('')+'</div></div>'
+}
+$('shopping').onclick=e=>{
+ const b=e.target.closest('[data-jump]');if(!b||busy)return;
+ const item=state.items.find(i=>i.id===b.dataset.jump);if(!item)return;
+ loc=item.location;activity=false;clear();render();
+ const row=Array.from(document.querySelectorAll('.row')).find(r=>r.dataset.id===item.id);
+ if(row){row.tabIndex=-1;row.focus({preventScroll:true});row.scrollIntoView({block:'center'})}
+};
+function lock(v){busy=v;for(const id of ['refresh','connect','close'])$(id).disabled=v;$('add').disabled=v||!state;$('form').querySelectorAll('button').forEach(b=>b.disabled=v)}
+function render(){
+ if(!state)return;
+ $('inventory').classList.toggle('active',!activity);$('activity').classList.toggle('active',activity);
+ $('title').textContent=activity?'Activity':'Filament inventory';$('sub').textContent=activity?'Stock changes and print usage by location.':'Select a printer to see its balances.';
+ $('locations').innerHTML=Object.keys(names).map(k=>`<button data-loc="${k}" aria-pressed="${k===loc}">${printer(k==='rnd')}<span>${names[k]}<small>Bambu Lab ${models[k]}</small></span><span class="dot right">${k===loc?icon('check',14):''}</span></button>`).join('');
+ $('listTitle').textContent=activity?'Recent changes':'Filaments';$('filters').hidden=activity||!state;$('stats').hidden=activity||!state;$('reviews').hidden=true;
+ const items=state.items.filter(i=>i.location===loc),events=state.events.filter(e=>e.location===loc||e.otherLocation===loc),reviews=state.review.filter(r=>r.location===loc||!names[r.location]),total=items.reduce((s,i)=>s+i.grams,0);
+ $('stats').innerHTML=[['weight','#254fee','Total weight',fmt(total/1000)+' <small>kg</small>'],['spool','#254fee','Filaments',items.length],['alert','#d98a06','Critical',items.filter(i=>tier(i.grams)==='critical').length+'<small class="hint">150 to &lt;400 g</small>'],['cart','#df3c47','Reorder',items.filter(i=>tier(i.grams)==='reorder').length+'<small class="hint">&lt;150 g</small>']].map(([ic,c,t,v])=>`<div class="stat"><div class="label">${icon(ic,19,c)}${t}</div><div class="number">${v}</div></div>`).join('');
+ if(reviews.length){$('reviews').hidden=false;$('reviews').innerHTML='<div class="entry"><strong>Prints to review</strong><small>Record the actual usage, then mark each print handled in GitHub sync.</small></div>'+reviews.map(r=>'<div class="entry">'+esc(r.text)+'</div>').join('')}
+ if(activity){$('list').innerHTML=events.length?events.map(e=>`<div class="entry">${esc(e.text)}<small>${esc(date(e.at))}</small></div>`).join(''):'<div class="empty"><h3>No changes yet</h3><p>Inventory changes for this printer will appear here.</p></div>';return}
+ if(!items.length){$('list').innerHTML=`<div class="empty">${art()}<h3>Add your first filament</h3><p>Enter the material, colour and remaining weight for your Bambu Lab ${models[loc]}.</p><button class="primary" data-action="add">${icon('plus')} Add filament</button></div>`;return}
+ const q=$('search').value.trim().toLowerCase(),f=$('filter').value;
+ const visible=items.filter(i=>[i.material,i.color,i.hex,i.brand].join(' ').toLowerCase().includes(q)&&(!f||tier(i.grams)===f)).sort((a,b)=>a.grams-b.grams);
+ $('list').innerHTML=visible.length?visible.map(i=>`<div class="row" data-id="${esc(i.id)}"><div class="flex"><svg aria-hidden="true" width="53" height="48" viewBox="-40 -65 130 122"><g transform="rotate(-12)">${reel(i.hex)}</g></svg><div><strong>${esc(i.material)} · ${esc(i.color)}</strong><small>${esc([i.brand,i.hex].filter(Boolean).join(' · '))}</small></div></div><strong class="weight">${fmt(i.grams)} g</strong><span class="chip ${tier(i.grams)}">${labels[tier(i.grams)]}</span><div class="actions"><button data-action="adjust">Adjust</button><button class="icon" data-action="move" aria-label="Move filament" title="Move filament">${icon('move')}</button><button class="icon" data-action="edit" aria-label="Edit or remove filament" title="Edit or remove">${icon('edit')}</button></div></div>`).join(''):'<div class="empty"><h3>No matching filaments</h3><p>Try another search or stock level.</p><button data-action="clear">Clear filters</button></div>';
+}
+function reflect(){
+ $('landing').hidden=!!state;$('dashboard').hidden=!state;
+ document.querySelector('nav').hidden=!state;$('refresh').hidden=!state||demo();
+ $('sample').hidden=!demo();document.body.classList.toggle('sample',demo());
+ $('syncNote').hidden=!state?.sync;
+ if(state?.sync){
+   const s=state.sync, warnings=[s.warnings].flat().filter(Boolean);if(Date.now()-Date.parse(s.checked_utc)>5400000)warnings.unshift('Laptop sync is over 90 minutes old. Check that the laptop is awake and signed in.');
+   $('syncNote').classList.toggle('warn',warnings.length>0);
+   $('syncNote').textContent=(s.checked_utc?'Laptop sync · '+date(s.checked_utc)+'   ·   ':'')+'Dashboard checks every minute. '+warnings.join(' ')
+ }
+ if(state)shopping();else{$('shopping').replaceChildren();$('list').replaceChildren();$('reviews').replaceChildren()}
+
+ $('status').classList.toggle('ok',!!state&&!demo());$('status').textContent=state?state.mode:'Disconnected';
+ const s=state?.sync;
+ document.querySelector('footer').innerHTML=icon('info',16)+'<span>'+(demo()?'Demo data is read-only. No inventory changes will be saved.':state?'Balances use estimated print weights. Verify uncertain jobs against the physical stock.':'Your inventory stays in your private GitHub repository.')+'</span>';
+ render()
+}
+async function refresh(connect=false){
+ if(busy||$('modal').open)return;lock(true);error('error');
+ try{if(connect){await window.store.connect();if(!sessionStorage.getItem('spool-key'))return}state=await window.store.load()}
+ catch(e){state=null;error('error',e.message)}
+ finally{reflect();lock(false)}
+}
+let polling=false;
+function canPoll(){
+ return !!state&&!demo()&&!busy&&!document.hidden&&!document.querySelector('dialog[open]')&&!document.activeElement?.matches('input,select,textarea,[contenteditable]')
+}
+async function poll(){
+ if(polling||!canPoll())return;
+ const current=state;polling=true;
+ try{
+   const next=await window.store.load();
+   if(!canPoll()||current!==state)return;
+   error('error');
+   if(next.rev!==current.rev||JSON.stringify(next.sync)!==JSON.stringify(current.sync)){
+     state=next;reflect()
+   }
+ }catch(e){if(current===state&&canPoll())error('error','Showing the last available balances. '+e.message)}
+ finally{polling=false}
+}
+setInterval(poll,60000);document.addEventListener('visibilitychange',poll);
+window.refreshInventory=()=>refresh();
+$('connect').onclick=()=>refresh(true);$('refresh').onclick=()=>refresh();
+$('inventory').onclick=()=>{activity=false;render()};$('activity').onclick=()=>{activity=true;render()};
+function clear(){ $('search').value='';$('filter').value='' }
+$('locations').onclick=e=>{const b=e.target.closest('[data-loc]');if(b&&!busy){loc=b.dataset.loc;sessionStorage.setItem('location',loc);clear();render()}};
+$('search').oninput=render;$('filter').onchange=render;
+$('close').onclick=()=>$('modal').close();$('modal').oncancel=e=>{if(busy)e.preventDefault()};
+$('add').onclick=()=>open('add');$('list').onclick=e=>{const b=e.target.closest('[data-action]');if(!b||busy)return;if(b.dataset.action==='clear'){clear();render();return}open(b.dataset.action,state.items.find(i=>i.id===b.closest('[data-id]')?.dataset.id))};
+const grams=(name,value='',min=0)=>`<input required type="number" inputmode="decimal" step="any" min="${min}" name="${name}" value="${esc(value)}" placeholder="e.g. 1000">`;
+function open(action,item){
+ if(!state||demo()||busy||(!item&&action!=='add'))return;
+ const other=loc==='neal'?'rnd':'neal',name=item?item.material+' · '+item.color:'',form=$('form'),modal=$('modal');
+ const [title,submit]={add:['Add filament','Add filament'],edit:['Edit filament','Save changes'],move:['Move filament','Move filament'],adjust:['Adjust stock','Save adjustment'],remove:['Remove filament?','Remove']}[action];
+ $('modalTitle').textContent=title;error('formError');
+ let body='';
+ if(action==='add'||action==='edit'){
+ body=`<p>${names[loc]} · Bambu Lab ${models[loc]}</p>
+ <label>Material<input required maxlength="60" name="material" list="materials" placeholder="e.g. PLA" value="${esc(item?.material)}"></label><datalist id="materials">${['PLA','PLA+','PETG','ABS','TPU','ASA','PC','PA','PVA'].map(m=>'<option>'+m+'</option>').join('')}</datalist>
+ <label>Brand (optional)<input name="brand" maxlength="80" placeholder="e.g. Bambu Lab" value="${esc(item?.brand)}"></label>
+ <label>Colour name<input required name="color" maxlength="60" placeholder="e.g. Midnight blue" value="${esc(item?.color)}"></label>
+ <div class="pair"><label>Colour swatch<input type="color" name="swatch" value="${esc(item?.hex||'#161616')}"></label><label>Printer RGB hex<input required name="hex" pattern="#?[A-Fa-f0-9]{6}" title="Enter six hexadecimal digits" value="${esc(item?.hex||'#161616')}"></label></div>
+ <small>Use the exact Bambu colour code and material to match future prints. Combine identical rolls into one balance.</small>
+ <label>Remaining weight (g)${grams('grams',item?.grams)}</label>`
+ }else{
+ body=`<p><strong>${esc(name)}</strong> · ${fmt(item.grams)} g at ${names[loc]}</p>`;
+ if(action==='adjust')body+=`<label>Change<select name="kind"><option value="use">Use filament</option><option value="restock">Restock</option><option value="set">Set measured balance</option></select></label><label>Weight (g)${grams('grams')}</label><label>Note (optional)<input name="note" maxlength="180" placeholder="Reason for adjustment"></label>`;
+ if(action==='move')body+='<p>Move the full balance to <strong>'+names[other]+'</strong>? Future matching prints will use the new location.</p>';
+ if(action==='remove')body+='<p>This removes the entry and its remaining balance. Past activity stays in the log.</p>';
+ }
+ form.innerHTML=body+`<div class="actions">${action==='edit'?'<button class="danger" type="button" id="remove" style="margin-right:auto">Remove</button>':''}<button type="button" id="cancel">Cancel</button><button type="submit" class="${action==='remove'?'danger':'primary'}">${submit}</button></div>`;
+ $('cancel').onclick=()=>modal.close();if($('remove'))$('remove').onclick=()=>open('remove',item);
+ const fields=form.elements;
+ if(fields.material){
+   const choices=(state.presets||[]).filter(x=>x.location===loc);
+   if(choices.length){
+     const label=document.createElement('label'),select=document.createElement('select');
+     label.textContent='Match a colour from this printer';
+     select.add(new Option('Choose a previous print colour or enter manually',''));
+     choices.forEach((x,k)=>select.add(new Option(x.material+' · '+x.hex,String(k))));
+     select.onchange=()=>{const x=choices[select.value];if(x){fields.material.value=x.material;fields.hex.value=fields.swatch.value=x.hex}};
+     label.append(select);form.insertBefore(label,fields.material.parentElement);
+   }
+ }
+ if(fields.swatch){fields.swatch.oninput=()=>fields.hex.value=fields.swatch.value;fields.hex.oninput=()=>{if(/^#?[a-f\d]{6}$/i.test(fields.hex.value))fields.swatch.value='#'+fields.hex.value.slice(-6)}}
+ form.onsubmit=async e=>{
+ e.preventDefault();if(busy)return;error('formError');const d=Object.fromEntries(new FormData(form)),n=Number(d.grams);
+ let next=state.items.slice(),text='',i=item?{...item}:{id:crypto.randomUUID(),location:loc},event={at:new Date().toISOString(),location:loc};
+ try{
+ if(action==='add'||action==='edit'){
+ Object.assign(i,{material:d.material.trim(),brand:d.brand.trim(),color:d.color.trim(),hex:'#'+d.hex.slice(-6).toUpperCase(),grams:n});
+ if(!i.material||!i.color)throw Error('Enter a material and colour name.');
+ text=(item?'Edited '+name+' ('+fmt(item.grams)+' g) to ':'Added ')+i.material+' · '+i.color+' ('+fmt(n)+' g)';
+ }else if(action==='adjust'){
+ if(d.kind!=='set'&&n<=0)throw Error('Enter a positive weight.');
+ i.grams=Number((d.kind==='set'?n:item.grams+(d.kind==='use'?-n:n)).toFixed(4));
+ text=name+' · '+fmt(item.grams)+' g → '+fmt(i.grams)+' g'+(d.note.trim()?' · '+d.note.trim():'');
+ }else if(action==='move'){i.location=other;event.otherLocation=other;text='Moved '+name+' ('+fmt(i.grams)+' g) from '+names[loc]+' to '+names[other]}
+ else text='Removed '+name+' ('+fmt(i.grams)+' g)';
+ next=next.filter(x=>x.id!==i.id);
+ if(action!=='remove'){
+ if(!Number.isFinite(i.grams)||i.grams<0)throw Error('The remaining balance must be zero or more.');
+ if(next.some(x=>x.location===i.location&&x.material.trim().toLowerCase()===i.material.trim().toLowerCase()&&x.hex.toLowerCase()===i.hex.toLowerCase()))throw Error('That material and printer colour already exist here. Combine matching rolls using Adjust stock so prints have one balance to deduct from.');
+ next.push(i)
+ }
+ lock(true);$('modalTitle').textContent='Saving…';state=await window.store.save(state,next,{...event,text});modal.close();clear();reflect();toast('Inventory updated')
+ }catch(err){$('modalTitle').textContent=title;error('formError',err.message)}finally{lock(false)}
+ };
+ if(!modal.open)modal.showModal();form.querySelector('input,select')?.focus()
+}
+reflect();lock(false);if(sessionStorage.getItem("spool-key"))refresh();
+})();
+</script>
+</body></html>
+
