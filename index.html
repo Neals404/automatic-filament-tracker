@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ToQdt81hB7QUf01OcFiSdScRgc1ONrTnhMeMEfWNNKc='; connect-src https://api.github.com; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fcfcfa"><title>Automatic Filament Tracker</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ePFsqZuBxLuJRd1LphQcizCDuNID2RgTpmmGNJ7cNPw='; connect-src https://api.github.com; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fcfcfa"><title>Automatic Filament Tracker</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f9fb;color:#19202e;font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--blue:#254fee;--muted:#626e7e;--line:#dee2e9}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);border-radius:9px;background:white;font-weight:600;font-size:14px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}button:hover{background:#f0f3f9}button:disabled{opacity:.5;cursor:default}button.primary{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 2px 5px #1637ab26}button.primary:hover{background:#163dc9}button.plain{border-color:transparent;background:transparent;color:var(--muted)}button.plain:hover{background:#eef1f7;color:#161b27}svg{vertical-align:middle;flex:none}header{background:white;border-bottom:1px solid var(--line)}.wrap{max-width:1160px;margin:auto;padding:0 32px}.flex,.actions{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.bar{min-height:70px}.logo{font-size:25px;letter-spacing:-1.3px;font-weight:800;gap:9px;margin-right:24px}nav{display:flex;align-self:stretch;gap:18px}nav button{border:none;border-bottom:3px solid transparent;border-radius:0;padding:3px 6px 0;color:var(--muted)}nav button.active{color:var(--blue);border-color:currentColor}.right{margin-left:auto}.status{font-size:12px;color:var(--muted)}.status:before{content:'';display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#929ba7}.status.ok:before{background:#189763}.heading{margin:34px 0 23px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.35px;line-height:1.22}h2{font-size:21px;letter-spacing:-.65px}h3{font-size:18px;letter-spacing:-.35px}p,small,.muted{color:var(--muted)}.heading p{margin-top:5px}.locations,.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.locations button{white-space:normal;justify-content:flex-start;text-align:left;border-radius:14px;padding:16px 19px;gap:15px;font-size:17px;letter-spacing:-.25px}.locations small{display:block;font-size:13px;font-weight:400;letter-spacing:0}.locations button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:#eff4ff}.dot{border:1px solid #c4cad3;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;color:white}.locations [aria-pressed=true] .dot{background:var(--blue);border-color:var(--blue)}.panel{border:1px solid var(--line);border-radius:16px;background:white;box-shadow:0 2px 5px #18203304;overflow:hidden;margin-top:20px}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:21px 0}.stat{padding:0 25px;border-left:1px solid var(--line)}.stat:first-child{border:none}.label{display:flex;align-items:center;gap:8px;color:#515d70;font-weight:500;font-size:14px}.number{font-size:30px;font-weight:650;letter-spacing:-1px;line-height:1.2;margin-top:8px;font-variant-numeric:tabular-nums}.number small{font-weight:500;font-size:16px;letter-spacing:0}.number .hint{font-size:12px;margin-left:8px}.toolbar{padding:19px 23px;border-bottom:1px solid #e9ecf1}.toolbar .actions{gap:8px}.search{position:relative}.search svg{position:absolute;left:12px;top:11px;color:var(--muted)}input,select{font-size:14px;border:1px solid #d5dae3;border-radius:9px;background:white;padding:9px 12px;width:100%;min-width:0}.search input{padding-left:38px;width:215px}.toolbar select{width:auto;max-width:150px}.empty{text-align:center;padding:26px 20px 38px}.art{width:285px;max-width:100%;display:block;margin:0 auto 5px}.empty h3{font-size:21px}.empty p{margin:6px auto 18px;font-size:14px;max-width:370px}.row{padding:16px 22px;border-bottom:1px solid #edf0f4;display:grid;grid-template-columns:minmax(160px,1.4fr) 1fr 1fr auto;gap:12px;align-items:center}.row:last-child{border:0}.row strong,.entry{overflow-wrap:anywhere}.row small{display:block}.chip{font-size:12px;background:#ebf8f1;color:#11774c;border-radius:20px;padding:5px 10px;width:max-content;font-weight:600}.critical{background:#fff4db;color:#945800}.reorder{background:#ffebed;color:#bc243b}.row .actions{gap:5px}.icon{padding:9px}.entry{padding:17px 23px;border-bottom:1px solid #edf0f4}.entry:last-child{border:0}.entry small{display:block;margin-top:4px}footer{padding:20px 0 36px;font-size:13px;color:var(--muted)}dialog{width:min(460px,94vw);padding:23px;border:none;border-radius:18px;color:inherit;box-shadow:0 20px 80px #111a3340}dialog::backdrop{background:#121a2966}form{display:grid;gap:15px;margin-top:15px}form label{display:grid;gap:5px;font-size:13px;font-weight:600}form input,form select{font-weight:400;font-size:16px}input[type=color]{height:44px;padding:4px}dialog .actions{justify-content:flex-end;flex-wrap:wrap}.danger{color:#b52232}.error{margin:12px 0;border-radius:8px;background:#fff0ef;color:#942633;padding:12px;overflow-wrap:anywhere}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:11px 18px;color:white;background:#182233;border-radius:10px;z-index:2}.compact{display:none}[hidden]{display:none!important}:focus-visible{outline:3px solid #779dff;outline-offset:2px}
 @media(max-width:850px){.wrap{padding:0 20px}.stat{padding:0 15px}.number .hint{display:block;margin:3px 0 0}.status{display:none}.row{grid-template-columns:1.3fr .7fr .8fr auto}.row .wide{display:none}.bar{gap:5px}}
@@ -18,9 +18,27 @@ body{background:#f5f7fb;color:#182236}.wrap{max-width:1200px}.bar{min-height:76p
 @media(max-width:940px){.logo span{max-width:150px}.logo{font-size:16px;margin-right:0}.hero{padding:36px 4%}.guide{gap:10px}.guide article{padding:18px}}
 @media(max-width:720px){.hero{grid-template-columns:1fr;padding:29px 24px 15px}.hero h1{font-size:clamp(37px,9vw,57px)}.hero p{font-size:15px}.hero .art{width:min(360px,100%);margin:24px auto 0}.guide{grid-template-columns:1fr;margin-top:14px}.guide article{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}.guide h3{margin:0}.guide p{grid-column:2}.symbol{grid-row:1/3}.hero .actions{gap:9px;margin-top:19px}.hero button{padding:10px 12px}#landing{margin-top:20px}.bar{padding:12px 0}.logo{font-size:16px}.logo span{max-width:144px}#connect{margin-left:auto;padding:9px}.sample .row{grid-template-columns:minmax(0,1fr) auto}.shopping{margin-bottom:20px}.shopping h2{font-size:19px}.alertItem{padding:12px;gap:7px}.alertItem svg{width:40px}.alertItem .amount{font-size:16px}.shopping .cards{gap:8px}.bar nav{order:3;width:100%;height:43px;justify-content:center}}
 @media(max-width:380px){.logo span{max-width:118px}.logo{font-size:14px;gap:5px}#connect svg{display:none}.hero{padding:23px 17px 12px}}
+#queueFields{border:0;padding:0;margin:0;min-width:0}
+#queueAdd{max-width:520px;display:flex;gap:8px}
+#queuePage input,#queuePage select{min-width:0;width:auto;border:1px solid #ccd3df;border-radius:9px;padding:10px;background:white;font-size:15px}
+#queuePage input,.qControls select:first-child{flex:1}
+#queueBoard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;margin-top:22px}
+.qLane.panel{margin:0}.qHead,.qEmpty,.qLane article{padding:17px 19px}
+.qHead{background:#f6f8fc}.qHead strong{font-size:18px;color:#475774}
+.qLane article,.qEmpty{border-top:1px solid var(--line);overflow-wrap:anywhere}
+.qLane article small{display:block;margin:4px 0 14px;line-height:1.5}
+.qRank{display:inline-block;background:#eaf1ff;color:#1947be;padding:4px 9px;border-radius:6px;font-weight:650;font-size:13px;margin-bottom:9px}
+.qControls{display:flex;gap:7px;flex-wrap:wrap}
+.qControls button{padding:9px 12px}
+.qLane:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.qLane:last-child .qHead,.qLane:last-child .qEmpty{grid-column:1/-1}
+.qLane:last-child article:nth-child(odd){border-left:1px solid var(--line)}
+@media(max-width:1050px){.bar nav{gap:6px}.bar .logo{font-size:18px;margin-right:0}}
+@media(max-width:810px){#queueBoard,.qLane:last-child{grid-template-columns:minmax(0,1fr)}.bar{flex-wrap:wrap}.bar nav{order:3;width:100%;height:43px;justify-content:center}.qLane:last-child article:nth-child(odd){border-left:none}#queuePage select,#queuePage input{font-size:16px}.qLane article,.qHead{padding:14px}.bar nav button{padding-inline:2px}}
+@media(max-width:380px){.bar .logo{font-size:14px}.bar nav{gap:1px}.bar nav button{gap:4px;font-size:13px}.qControls select:first-child{flex-basis:100%}}
 </style></head>
 <body>
-<header><div class="wrap flex bar"><div class="logo flex"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#254fee"/><g transform="rotate(-30 18 18)" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M8 8v20M28 8v20M12.8 12v12M18 12v12M23.2 12v12M8 12h20M8 24h20"/></g></svg><span>Automatic Filament Tracker</span></div><nav><button id="inventory" class="active" data-icon="grid">Inventory</button><button id="activity" data-icon="clock">Activity</button></nav><span id="status" class="status right" role="status">Loading</span><button class="plain icon" id="refresh" data-icon="refresh" title="Refresh inventory" aria-label="Refresh inventory"></button><button id="connect" data-icon="github">GitHub sync</button></div></header>
+<header><div class="wrap flex bar"><div class="logo flex"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#254fee"/><g transform="rotate(-30 18 18)" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M8 8v20M28 8v20M12.8 12v12M18 12v12M23.2 12v12M8 12h20M8 24h20"/></g></svg><span>Automatic Filament Tracker</span></div><nav><button id="inventory" class="active" data-icon="grid">Inventory</button><button id="queueTab" hidden><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h2m3 0h11M2 10h2m3 0h11M2 15h2m3 0h11"/></svg>Queue</button><button id="activity" data-icon="clock">Activity</button></nav><span id="status" class="status right" role="status">Loading</span><button class="plain icon" id="refresh" data-icon="refresh" title="Refresh inventory" aria-label="Refresh inventory"></button><button id="connect" data-icon="github">GitHub sync</button></div></header>
 <main class="wrap">
 <div id="error" role="alert" hidden class="error"></div>
 <section id="landing">
@@ -36,17 +54,21 @@ body{background:#f5f7fb;color:#182236}.wrap{max-width:1200px}.bar{min-height:76p
 <div id="dashboard" hidden>
 <div class="flex between" id="sample" hidden><span>Demo · Sample balances only</span><button id="leave">Exit demo</button></div>
 <div id="syncNote" hidden></div>
-<section id="shopping" aria-label="Low stock across both locations"></section>
+<section id="queuePage" hidden>
+<div class="heading"><h1>Print queue</h1><p>Choose a printer to add a job at the end. Change its position to move it up or down. Changes save automatically.</p><p>Start prints separately. Only imported prints affect filament balances.</p></div>
+<div id="queueError" role="alert" class="error" hidden></div>
+<fieldset id="queueFields" disabled><form id="queueAdd"><input id="newPart" required maxlength="160" placeholder="Part name" aria-label="Part name"><button class="primary">Add print</button></form><div id="queueBoard" aria-live="polite">Loading queue…</div></fieldset></section>
+<div id="stockPage"><section id="shopping" aria-label="Low stock across both locations"></section>
 <div class="heading flex between"><div><h1 id="title">Filament inventory</h1><p id="sub">Track materials across both printer locations.</p></div><button id="add" class="primary" data-icon="plus" disabled><span class="wide">Add filament</span><span class="compact">Add</span></button></div>
 
 <div id="locations" class="locations" role="group" aria-label="Printer location"></div>
 <section id="stats" class="stats panel" aria-label="Location totals" hidden></section>
 <section id="reviews" class="panel" hidden></section>
 <section class="panel"><div class="toolbar flex between"><h2 id="listTitle">Filaments</h2><div class="actions" id="filters"><div class="search"><span id="lens"></span><input type="search" id="search" aria-label="Search filaments" placeholder="Search filaments"></div><select id="filter" aria-label="Filter by stock level"><option value="">All stock</option><option value="reorder">Reorder</option><option value="critical">Critical</option><option value="healthy">In stock</option></select></div></div><div id="list"><div class="empty">Loading inventory…</div></div></section>
-</div><footer class="flex"><span id="info"></span>Stock is measured in grams. Low stock appears first.</footer>
+</div></div><footer class="flex"><span id="info"></span>Stock is measured in grams. Low stock appears first.</footer>
 </main>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="flex between"><h2 id="modalTitle"></h2><button id="close" class="plain icon" data-icon="x" aria-label="Close"></button></div><form id="form"></form><div role="alert" id="formError" class="error" hidden></div></dialog><div id="toast" role="status" class="toast" hidden></div>
-<script src="calc.js"></script><script src="sync.js"></script>
+<script src="calc.js"></script><script src="sync.js?v=queue1"></script><script src="queue.js?v=1"></script>
 <script>
 'use strict';
 (()=>{
@@ -132,7 +154,7 @@ function reflect(){
  $('status').classList.toggle('ok',!!state&&!demo());$('status').textContent=state?state.mode:'Disconnected';
  const s=state?.sync;
  document.querySelector('footer').innerHTML=icon('info',16)+'<span>'+(demo()?'Demo data is read-only. No inventory changes will be saved.':state?'Balances use estimated print weights. Verify uncertain jobs against the physical stock.':'Your inventory stays in your private GitHub repository.')+'</span>';
- render()
+ showPage(state&&!demo()?sessionStorage.getItem('tracker-page')==='queue':false,activity)
 }
 async function refresh(connect=false){
  if(busy||$('modal').open)return;lock(true);error('error');
@@ -146,6 +168,7 @@ function canPoll(){
 }
 async function poll(){
  if(polling||!canPoll())return;
+ if(queueOpen)readQueue();
  const current=state;polling=true;
  try{
    const next=await window.store.load();
@@ -160,7 +183,79 @@ async function poll(){
 setInterval(poll,60000);document.addEventListener('visibilitychange',poll);
 window.refreshInventory=()=>refresh();
 $('connect').onclick=()=>refresh(true);$('refresh').onclick=()=>refresh();
-$('inventory').onclick=()=>{activity=false;render()};$('activity').onclick=()=>{activity=true;render()};
+let queueOpen=sessionStorage.getItem('tracker-page')==='queue',queueData=null,queueSerial=0,writing=false;
+const ordinal=n=>n+(['th','st','nd','rd'][n%100>=11&&n%100<=13?0:n%10]||'th');
+const queues=['neal','rnd','either'];
+const queueName=k=>k==='either'?'Unassigned':names[k];
+function showPage(q,a=false){
+ queueOpen=!!(q&&state&&!demo());activity=a;
+ if(state&&!demo())sessionStorage.setItem('tracker-page',queueOpen?'queue':'stock');
+ $('queuePage').hidden=!queueOpen;$('stockPage').hidden=queueOpen;
+ $('queueTab').hidden=!state||demo();
+ $('queueTab').classList.toggle('active',queueOpen);
+ $('inventory').classList.toggle('active',!queueOpen&&!activity);
+ $('activity').classList.toggle('active',!queueOpen&&activity);
+ if(queueOpen)readQueue();else render()
+}
+function drawQueue(){
+ const jobs=QueueModel.parse(queueData.text).jobs;
+ $('queueBoard').innerHTML=queues.map(k=>{
+   const list=jobs.filter(j=>j.printer===k),assigned=k!=='either';
+   return '<section class="panel qLane"><div class="qHead flex">'+(assigned?printer(k==='rnd'):'')+'<div><h2>'+queueName(k)+'</h2><small>'+(assigned?'Bambu Lab '+models[k]:'Choose a printer below')+'</small></div><strong class="right">'+list.length+'</strong></div>'+
+   (list.map(j=>{
+     const details=[j.id,j.qty+' done',j.material,j.colour,j.status==='Queued'?'':j.status,j.priority==='Normal'?'':j.priority,j.due,j.notes].filter(v=>v&&!['—','-'].includes(v)).join(' · ');
+     return '<article data-job="'+esc(j.id)+'">'+(assigned?'<span class="qRank">'+queueName(k)+' · '+ordinal(j.rank)+'</span>':'')+
+       '<h3>'+esc(j.part)+'</h3><small>'+esc(details)+'</small><div class="qControls">'+
+       '<select data-change="printer" aria-label="Printer for '+esc(j.part)+'">'+queues.map(v=>'<option value="'+v+'" '+(v===k?'selected':'')+'>'+queueName(v)+(models[v]?' · '+models[v]:'')+'</option>').join('')+'</select>'+
+       (assigned?'<select data-change="position" aria-label="Position for '+esc(j.part)+'">'+list.map((_,i)=>'<option value="'+(i+1)+'" '+(i+1===j.rank?'selected':'')+'>'+ordinal(i+1)+'</option>').join('')+'</select>':'')+
+       '<button type="button" title="Mark print complete">Done</button></div></article>'
+   }).join('')||'<p class="qEmpty">'+(assigned?'No prints assigned.':'All prints assigned.')+'</p>')+'</section>'
+ }).join('');
+}
+async function readQueue(){
+ if(writing||!queueOpen)return;
+ const serial=++queueSerial;
+ try{
+   const next=await window.store.getQueue();
+   if(serial!==queueSerial||!queueOpen)return;
+   if(next.sha!==queueData?.sha){queueData=next;drawQueue()}
+   error('queueError');
+ }catch(e){if(serial===queueSerial){queueData=null;$('queueBoard').replaceChildren();error('queueError',e.message)}}
+ finally{if(serial===queueSerial)$('queueFields').disabled=!queueData}
+}
+async function editQueue(change,adding=false){
+ if(writing||busy||!queueData){if(queueData)drawQueue();return}
+ writing=true;queueSerial++;lock(true);$('queueFields').disabled=true;error('queueError');
+ try{
+   const next=change(queueData.text);
+   QueueModel.parse(next);
+   if(next!==queueData.text)queueData=await window.store.putQueue(queueData.sha,next);
+   if(adding)$('newPart').value='';
+   drawQueue();toast('Queue saved')
+ }catch(e){
+   let msg=e.message;
+   try{queueData=await window.store.getQueue();drawQueue()}catch(err){queueData=null;$('queueBoard').replaceChildren();msg+=' '+err.message}
+   error('queueError',msg)
+ }finally{writing=false;lock(false);$('queueFields').disabled=!queueData}
+}
+$('queueBoard').onchange=e=>{
+ const id=e.target.closest('article').dataset.job;
+ const position=e.target.dataset.change==='position',value=e.target.value;
+ editQueue(t=>QueueModel.move(t,id,position?QueueModel.parse(t).jobs.find(j=>j.id===id).printer:value,position?Number(value):undefined))
+};
+$('queueBoard').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const row=b.closest('article');
+ if(confirm('Mark all remaining pieces of '+row.querySelector('h3').textContent+' complete? This moves the job to Completed.'))editQueue(t=>QueueModel.finish(t,row.dataset.job))
+};
+$('queueAdd').onsubmit=e=>{
+ e.preventDefault();const part=$('newPart').value.trim();
+ if(part)editQueue(t=>QueueModel.add(t,part),true)
+};
+$('queueTab').onclick=()=>showPage(true);
+$('inventory').onclick=()=>showPage(false);
+$('activity').onclick=()=>showPage(false,true);
+
 function clear(){ $('search').value='';$('filter').value='' }
 $('locations').onclick=e=>{const b=e.target.closest('[data-loc]');if(b&&!busy){loc=b.dataset.loc;sessionStorage.setItem('location',loc);clear();render()}};
 $('search').oninput=render;$('filter').onchange=render;
@@ -231,4 +326,3 @@ reflect();lock(false);if(sessionStorage.getItem("spool-key"))refresh();
 })();
 </script>
 </body></html>
-
