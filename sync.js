@@ -1,4 +1,55 @@
 'use strict';
+// Opt-in browser persistence. Scripts on this origin can still use the stored key.
+const Remember = (() => {
+  const name = 'automatic-filament-tracker', store = 'credentials', id = 'github';
+  const aad = new TextEncoder().encode(name + '/' + id);
+  function open() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(name, 1);
+      let blocked = false;
+      req.onupgradeneeded = () => req.result.createObjectStore(store);
+      req.onblocked = () => {
+        blocked = true;
+        reject(Error('Close the other tracker tabs and try again.'));
+      };
+      req.onerror = () => reject(req.error);
+      req.onsuccess = () => blocked ? req.result.close() : resolve(req.result);
+    });
+  }
+  async function transact(mode, run) {
+    const db = await open();
+    try {
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(store, mode);
+        tx.onabort = () => reject(tx.error || Error('Browser storage transaction failed.'));
+        const req = run(tx.objectStore(store));
+        tx.oncomplete = () => resolve(req.result);
+      });
+    } finally {
+      db.close();
+    }
+  }
+  async function save(token) {
+    if (typeof token !== 'string' || !token.trim()) throw Error('Enter a GitHub token.');
+    const key = await crypto.subtle.generateKey({name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const cipher = await crypto.subtle.encrypt({name:'AES-GCM', iv, additionalData:aad}, key, new TextEncoder().encode(token));
+    await transact('readwrite', s => s.put({key, iv, cipher}, id));
+  }
+  async function read() {
+    const record = await transact('readonly', s => s.get(id));
+    if (record === undefined) return '';
+    const {key, iv, cipher} = record;
+    const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv, additionalData:aad}, key, cipher);
+    return new TextDecoder('utf-8', {fatal:true}).decode(plain);
+  }
+  async function clear() {
+    await transact('readwrite', s => s.delete(id));
+  }
+  return {read, save, clear};
+})();
+
+'use strict';
 window.store=(()=>{
  const base='https://api.github.com/repos/Neals404/bambu-tracker/contents/';
  let token=sessionStorage.getItem('spool-key')||'', snapshot;
@@ -6,6 +57,7 @@ window.store=(()=>{
  async function request(file,body){
    const response=await fetch(base+file+(body?'':'?ref=main'),{cache:'no-store',redirect:'error',credentials:'omit',method:body?'PUT':'GET',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},body:body&&JSON.stringify(body)});
    if(file==='QUEUE.md'&&[409,422].includes(response.status))throw Error('Queue changed or GitHub rejected this edit. Check the latest order and try again.');
+   if(response.status===401){snapshot=null;throw Error('GitHub rejected this token. Connect again with a valid tracker token.')}
    if(!response.ok)throw Error(([409,422].includes(response.status)?'Stock changed or GitHub rejected the edit. Refresh before retrying.':'GitHub '+response.status+'. Check your tracker token and repository access.'));
    return response.json()
  }
@@ -61,14 +113,34 @@ window.store=(()=>{
    await request('inventory.json',{message:'Update filament inventory',branch:'main',sha,content:encode(next)});
    return load()
  }
- function connect(){
+ let remembered=false;
+ const signal='filament-tracker.connection.v1';
+ function notifyTabs(){try{localStorage.setItem(signal,crypto.randomUUID())}catch{}}
+ function reset(){sessionStorage.removeItem('spool-key');location.reload()}
+ window.addEventListener('storage',e=>{if(e.key===signal)reset()});
+ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+ async function restore(){
+   try{
+     const saved=await Remember.read();
+     if(saved){token=saved;remembered=true;sessionStorage.removeItem('spool-key')}
+   }catch{if(!token)return false}
+   return !!token
+ }
+ async function persist(value){
+   await Remember.save(value);
+   remembered=true;sessionStorage.removeItem('spool-key')
+ }
+ function connect(connected=!!snapshot){
    return new Promise(resolve=>{
      const d=document.createElement('dialog');
-     d.style.cssText='position:fixed;inset:0;margin:auto;padding:26px;width:min(450px,93vw);max-height:90dvh;overflow:auto;background:white;color:#20232d;border:1px solid #ddd;border-radius:20px;box-shadow:0 20px 100px #18213240;font:15px/1.55 system-ui';
-     d.innerHTML='<form style="display:grid;gap:15px"><strong style="font-size:23px">Connect GitHub</strong><div id="details"></div><div>Connect your private tracker to edit stock across devices. Create a <a style="color:#1648be;text-decoration:underline" target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=Automatic+Filament+Tracker&amp;contents=write">fine-grained GitHub token</a>. Select only <b>bambu-tracker</b> and give <b>Contents</b> read and write access.</div><label>GitHub token<input required type="password" name="tracker-token" autocomplete="current-password" placeholder="github_pat_…" style="display:block;padding:12px;width:100%;border:1px solid #bbb;border-radius:9px"></label><small>Sent directly to GitHub. Stored in this browser tab for the session. Your password manager can fill it next time. Never paste it into chat.</small><div role="alert" style="color:#ad3019"></div><button style="background:#2455da;color:white;border-radius:10px;padding:12px">Connect to GitHub</button><button type="button" id="signout">Disconnect this tab</button><button type="button" id="closeSync">Close</button></form>';
+     d.style.cssText='position:fixed;inset:0;margin:auto;padding:26px;width:min(460px,93vw);max-height:90dvh;overflow:auto;background:white;color:#20232d;border:1px solid #ddd;border-radius:20px;box-shadow:0 20px 100px #18213240;font:15px/1.55 system-ui';
+     const warning='Use only on a trusted device. Anyone using this browser profile can view and edit your tracker. The encrypted token and its key stay in this browser.';
+     const login='<p>Enter your existing tracker token once per browser. If you need a new one, <a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=Automatic+Filament+Tracker&amp;contents=write">create a token</a> for <b>bambu-tracker</b> with Contents read and write access.</p><label>GitHub token<input required type="password" name="tracker-token" autocomplete="current-password" style="display:block;width:100%;padding:12px"></label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="remember" style="width:18px;height:18px">Remember this browser</label><small>'+warning+'</small><button class="primary">Connect to GitHub</button>';
+     const account=remembered?'<p>This browser will reconnect automatically.</p>':'<p>Connected for this tab only.</p><button class="primary">Remember this browser</button><small>'+warning+'</small>';
+     d.innerHTML='<form style="display:grid;gap:14px;margin:0"><h2>'+(connected?'Connected to GitHub':'Connect GitHub')+'</h2>'+(connected?account:login)+'<div role="alert" style="color:#ad3019"></div><button type="button" id="signout">Disconnect and forget this browser</button><button type="button" id="closeSync">Close</button><div id="details"></div></form>';
      document.body.append(d);
      const details=d.querySelector('#details'),form=d.querySelector('form'),err=d.querySelector('[role=alert]');
-     if(snapshot){
+     if(connected&&snapshot){
        const s=snapshot.sync;
        details.textContent='Last laptop sync '+new Date(s.checked_utc).toLocaleString()+' · '+s.jobs_saved+' jobs. '+(s.warnings||[]).join(' ');
        for(const r of [...(snapshot.raw.pending||[]),...snapshot.report.review]){
@@ -80,11 +152,41 @@ window.store=(()=>{
          p.append(btn);details.append(p);
        }
      }
-     d.querySelector('#signout').hidden=!token;
-     d.querySelector('#signout').onclick=()=>{sessionStorage.removeItem('spool-key');location.reload()};
+     let saving=false;
+     async function run(fn){
+       if(saving)return;
+       saving=true;err.textContent='';
+       const buttons=[...form.querySelectorAll('button,input')];
+       buttons.forEach(b=>b.disabled=true);
+       try{await fn()}catch(e){err.textContent=e.message}
+       finally{buttons.forEach(b=>b.disabled=false);saving=false}
+     }
+     d.oncancel=e=>{if(saving)e.preventDefault()};
+     d.querySelector('#signout').hidden=!token&&!remembered;
+     d.querySelector('#signout').onclick=()=>run(async()=>{
+       if(remembered)await Remember.clear();
+       notifyTabs();reset()
+     });
      d.querySelector('#closeSync').onclick=()=>d.close();
-     form.onsubmit=async e=>{e.preventDefault();const old=token;token=form.querySelector('input').value.trim();if(!token){token=old;return}
-       try{await read('inventory');sessionStorage.setItem('spool-key',token);d.close()}catch(ex){token=old;err.textContent=ex.message}};
+     form.onsubmit=e=>{
+       e.preventDefault();
+       run(async()=>{
+         const old=token;
+         try{
+           const keep=connected||form.querySelector('#remember').checked;
+           if(!connected)token=form.querySelector('[name="tracker-token"]').value.trim();
+           if(!token)throw Error('Enter your tracker token.');
+           await read('inventory');
+           if(keep){
+             try{await persist(token)}catch{throw Error('This browser could not save your login. Allow site storage or use this tab only.')}
+           }else{
+             if(remembered){await Remember.clear();remembered=false;notifyTabs()}
+             sessionStorage.setItem('spool-key',token)
+           }
+           d.close()
+         }catch(e){token=old;throw e}
+       })
+     };
      d.onclose=()=>{d.remove();resolve()};d.showModal()
    })
  }
@@ -97,5 +199,6 @@ window.store=(()=>{
    const r=await request('QUEUE.md',{message:'Update print queue',branch:'main',sha,content:encodeText(text)});
    return {sha:r.content.sha,text}
  }
- return {load,save,connect,getQueue,putQueue}
+ return {load,save,connect,getQueue,putQueue,restore,hasLogin:()=>!!token,remembered:()=>remembered}
 })();
+
