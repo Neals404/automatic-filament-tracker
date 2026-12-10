@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-+tTsH1rEJUmnbGlycRlHX9CpyODfpb0tvgRu/hS0z0A='; connect-src https://api.github.com; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fcfcfa"><title>Automatic Filament Tracker</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-kPbK0FQ8jN5EPn9ovVWuBz4KQxWndp9hlVGcUC7S2Mo='; connect-src https://api.github.com; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fcfcfa"><title>Automatic Filament Tracker</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f9fb;color:#19202e;font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--blue:#254fee;--muted:#626e7e;--line:#dee2e9}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);border-radius:9px;background:white;font-weight:600;font-size:14px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}button:hover{background:#f0f3f9}button:disabled{opacity:.5;cursor:default}button.primary{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 2px 5px #1637ab26}button.primary:hover{background:#163dc9}button.plain{border-color:transparent;background:transparent;color:var(--muted)}button.plain:hover{background:#eef1f7;color:#161b27}svg{vertical-align:middle;flex:none}header{background:white;border-bottom:1px solid var(--line)}.wrap{max-width:1160px;margin:auto;padding:0 32px}.flex,.actions{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.bar{min-height:70px}.logo{font-size:25px;letter-spacing:-1.3px;font-weight:800;gap:9px;margin-right:24px}nav{display:flex;align-self:stretch;gap:18px}nav button{border:none;border-bottom:3px solid transparent;border-radius:0;padding:3px 6px 0;color:var(--muted)}nav button.active{color:var(--blue);border-color:currentColor}.right{margin-left:auto}.status{font-size:12px;color:var(--muted)}.status:before{content:'';display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#929ba7}.status.ok:before{background:#189763}.heading{margin:34px 0 23px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.35px;line-height:1.22}h2{font-size:21px;letter-spacing:-.65px}h3{font-size:18px;letter-spacing:-.35px}p,small,.muted{color:var(--muted)}.heading p{margin-top:5px}.locations,.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.locations button{white-space:normal;justify-content:flex-start;text-align:left;border-radius:14px;padding:16px 19px;gap:15px;font-size:17px;letter-spacing:-.25px}.locations small{display:block;font-size:13px;font-weight:400;letter-spacing:0}.locations button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:#eff4ff}.dot{border:1px solid #c4cad3;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;color:white}.locations [aria-pressed=true] .dot{background:var(--blue);border-color:var(--blue)}.panel{border:1px solid var(--line);border-radius:16px;background:white;box-shadow:0 2px 5px #18203304;overflow:hidden;margin-top:20px}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:21px 0}.stat{padding:0 25px;border-left:1px solid var(--line)}.stat:first-child{border:none}.label{display:flex;align-items:center;gap:8px;color:#515d70;font-weight:500;font-size:14px}.number{font-size:30px;font-weight:650;letter-spacing:-1px;line-height:1.2;margin-top:8px;font-variant-numeric:tabular-nums}.number small{font-weight:500;font-size:16px;letter-spacing:0}.number .hint{font-size:12px;margin-left:8px}.toolbar{padding:19px 23px;border-bottom:1px solid #e9ecf1}.toolbar .actions{gap:8px}.search{position:relative}.search svg{position:absolute;left:12px;top:11px;color:var(--muted)}input,select{font-size:14px;border:1px solid #d5dae3;border-radius:9px;background:white;padding:9px 12px;width:100%;min-width:0}.search input{padding-left:38px;width:215px}.toolbar select{width:auto;max-width:150px}.empty{text-align:center;padding:26px 20px 38px}.art{width:285px;max-width:100%;display:block;margin:0 auto 5px}.empty h3{font-size:21px}.empty p{margin:6px auto 18px;font-size:14px;max-width:370px}.row{padding:16px 22px;border-bottom:1px solid #edf0f4;display:grid;grid-template-columns:minmax(160px,1.4fr) 1fr 1fr auto;gap:12px;align-items:center}.row:last-child{border:0}.row strong,.entry{overflow-wrap:anywhere}.row small{display:block}.chip{font-size:12px;background:#ebf8f1;color:#11774c;border-radius:20px;padding:5px 10px;width:max-content;font-weight:600}.critical{background:#fff4db;color:#945800}.reorder{background:#ffebed;color:#bc243b}.row .actions{gap:5px}.icon{padding:9px}.entry{padding:17px 23px;border-bottom:1px solid #edf0f4}.entry:last-child{border:0}.entry small{display:block;margin-top:4px}footer{padding:20px 0 36px;font-size:13px;color:var(--muted)}dialog{width:min(460px,94vw);padding:23px;border:none;border-radius:18px;color:inherit;box-shadow:0 20px 80px #111a3340}dialog::backdrop{background:#121a2966}form{display:grid;gap:15px;margin-top:15px}form label{display:grid;gap:5px;font-size:13px;font-weight:600}form input,form select{font-weight:400;font-size:16px}input[type=color]{height:44px;padding:4px}dialog .actions{justify-content:flex-end;flex-wrap:wrap}.danger{color:#b52232}.error{margin:12px 0;border-radius:8px;background:#fff0ef;color:#942633;padding:12px;overflow-wrap:anywhere}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:11px 18px;color:white;background:#182233;border-radius:10px;z-index:2}.compact{display:none}[hidden]{display:none!important}:focus-visible{outline:3px solid #779dff;outline-offset:2px}
 @media(max-width:850px){.wrap{padding:0 20px}.stat{padding:0 15px}.number .hint{display:block;margin:3px 0 0}.status{display:none}.row{grid-template-columns:1.3fr .7fr .8fr auto}.row .wide{display:none}.bar{gap:5px}}
@@ -36,7 +36,7 @@ body{background:#f5f7fb;color:#182236}.wrap{max-width:1200px}.bar{min-height:76p
 @media(max-width:1050px){.bar nav{gap:6px}.bar .logo{font-size:18px;margin-right:0}}
 @media(max-width:810px){#queueBoard,.qLane:last-child{grid-template-columns:minmax(0,1fr)}.bar{flex-wrap:wrap}.bar nav{order:3;width:100%;height:43px;justify-content:center}.qLane:last-child article:nth-child(odd){border-left:none}#queuePage select,#queuePage input{font-size:16px}.qLane article,.qHead{padding:14px}.bar nav button{padding-inline:2px}}
 @media(max-width:380px){.bar .logo{font-size:14px}.bar nav{gap:1px}.bar nav button{gap:4px;font-size:13px}.qControls select:first-child{flex-basis:100%}}
-</style></head>
+#deviceBar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0;padding:14px;background:#e9efff;border-radius:12px}#deviceMsg{flex:1 1 225px}dialog{max-height:90dvh;overflow:auto}#form .actions{position:sticky;bottom:-23px;background:white;padding:12px 0}#formError{margin:10px 0}#deviceBar[hidden]{display:none}</style></head>
 <body>
 <header><div class="wrap flex bar"><div class="logo flex"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#254fee"/><g transform="rotate(-30 18 18)" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M8 8v20M28 8v20M12.8 12v12M18 12v12M23.2 12v12M8 12h20M8 24h20"/></g></svg><span>Automatic Filament Tracker</span></div><nav><button id="inventory" class="active" data-icon="grid">Inventory</button><button id="queueTab" hidden><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h2m3 0h11M2 10h2m3 0h11M2 15h2m3 0h11"/></svg>Queue</button><button id="activity" data-icon="clock">Activity</button></nav><span id="status" class="status right" role="status">Loading</span><button class="plain icon" id="refresh" data-icon="refresh" title="Refresh inventory" aria-label="Refresh inventory"></button><button id="connect" data-icon="github">GitHub sync</button></div></header>
 <main class="wrap">
@@ -53,8 +53,8 @@ body{background:#f5f7fb;color:#182236}.wrap{max-width:1200px}.bar{min-height:76p
 </div></section>
 <div id="dashboard" hidden>
 <div class="flex between" id="sample" hidden><span>Demo · Sample balances only</span><button id="leave">Exit demo</button></div>
-<div id="syncNote" hidden></div>
-<section id="queuePage" hidden>
+<div id="deviceBar" hidden><span id="deviceMsg"></span><button id="switchStore">Browser inventory</button><button id="transfer">Copy to GitHub</button><button id="backup">Download backup</button></div><div id="syncNote" hidden></div>
+<section id="queuePage" hidden><button class="primary" id="queueStock">Add filament</button>
 <div class="heading"><h1>Print queue</h1><p>Choose a printer to add a job at the end. Change its position to move it up or down. Changes save automatically.</p><p>Start prints separately. Only imported prints affect filament balances.</p></div>
 <div id="queueError" role="alert" class="error" hidden></div>
 <fieldset id="queueFields" disabled><form id="queueAdd"><input id="newPart" required maxlength="160" placeholder="Part name" aria-label="Part name"><button class="primary">Add print</button></form><div id="queueBoard" aria-live="polite">Loading queue…</div></fieldset></section>
@@ -67,7 +67,7 @@ body{background:#f5f7fb;color:#182236}.wrap{max-width:1200px}.bar{min-height:76p
 <section class="panel"><div class="toolbar flex between"><h2 id="listTitle">Filaments</h2><div class="actions" id="filters"><div class="search"><span id="lens"></span><input type="search" id="search" aria-label="Search filaments" placeholder="Search filaments"></div><select id="filter" aria-label="Filter by stock level"><option value="">All stock</option><option value="reorder">Reorder</option><option value="critical">Critical</option><option value="healthy">In stock</option></select></div></div><div id="list"><div class="empty">Loading inventory…</div></div></section>
 </div></div><footer class="flex"><span id="info"></span>Stock is measured in grams. Low stock appears first.</footer>
 </main>
-<dialog id="modal" aria-labelledby="modalTitle"><div class="flex between"><h2 id="modalTitle"></h2><button id="close" class="plain icon" data-icon="x" aria-label="Close"></button></div><form id="form"></form><div role="alert" id="formError" class="error" hidden></div></dialog><div id="toast" role="status" class="toast" hidden></div>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="flex between"><h2 id="modalTitle"></h2><button id="close" class="plain icon" data-icon="x" aria-label="Close"></button></div><div role="alert" id="formError" class="error" hidden></div><form id="form"></form></dialog><div id="toast" role="status" class="toast" hidden></div>
 <script src="calc.js"></script><script src="sync.js?v=remember2"></script><script src="queue.js?v=1"></script>
 <script>
 'use strict';
@@ -97,6 +97,42 @@ const fmt=n=>Number(n).toLocaleString(undefined,{maximumFractionDigits:3}),tier=
 function error(id,msg=''){$(id).textContent=msg;$(id).hidden=!msg}
 function toast(msg){clearTimeout(timer);error('toast',msg);timer=setTimeout(()=>error('toast'),2500)}
 const demo=()=>state?.mode==='Demo';
+const device=()=>state?.mode==='Browser',cloud=()=>state?.mode==='GitHub';
+const key='filament.local.v1';
+function localRead(){
+ const data=JSON.parse(localStorage.getItem(key)||'null')||{rev:'empty',items:[],events:[]};
+ return {...data,mode:'Browser',review:[],presets:[]}
+}
+function localWrite(prev,items,event){
+ if(localRead().rev!==prev.rev)throw Error('Another tab changed this inventory. Reload before saving.');
+ const next={rev:crypto.randomUUID(),items,events:[{...event,at:new Date().toISOString()},...prev.events]};
+ localStorage.setItem(key,JSON.stringify(next));
+ return localRead()
+}
+function localMode(){
+ try{state=localRead();localStorage.setItem('filament.preferLocal','yes');activity=false;clear();reflect();lock(false)}
+ catch(e){error('error','Cannot open browser inventory. Allow site storage. '+e.message)}
+}
+const match=(a,b)=>a.location===b.location&&a.material.trim().toLowerCase()===b.material.trim().toLowerCase()&&a.hex.toLowerCase()===b.hex.toLowerCase();
+$('switchStore').onclick=()=>{if(!busy){error('error');if(device())refresh(!window.store.hasLogin());else localMode()}};
+$('backup').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
+ a.download='filament-'+state.mode+'-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+};
+$('transfer').onclick=async()=>{
+ if(busy||!cloud())return;
+ lock(true);error('error');
+ try{
+   const rows=localRead().items.filter(i=>!state.items.some(j=>j.id===i.id||match(j,i)));
+   if(!rows.length)throw Error('No new browser entries. Existing matches stay unchanged. Use Adjust stock for those balances.');
+   if(!confirm('Copy '+rows.length+' new balances to GitHub as current weights? Check weights first. Earlier prints will not be deducted. Existing matches are skipped. Browser copies remain separate.\n\n'+rows.map(i=>models[i.location]+' · '+i.material+' '+i.color+' · '+i.grams+' g').join('\n')))return;
+   state=await window.store.save(state,[...state.items,...rows],{location:rows[0].location,otherLocation:rows.find(i=>i.location!==rows[0].location)?.location,text:'Imported '+rows.length+' browser balances'});
+   if(!rows.every(i=>state.items.some(j=>j.id===i.id)))throw Error('Import awaiting confirmation. Refresh before retrying.');
+   reflect();toast('Copied to GitHub')
+ }catch(e){error('error',e.message)}finally{lock(false)}
+};
+$('queueStock').onclick=()=>{if(!busy){showPage(false);open('add')}};
+
 $('heroArt').innerHTML=art();
 ['spool','refresh','cart'].forEach((k,i)=>$('g'+(i+1)).innerHTML=icon(k,23));
 $('startSync').onclick=()=>refresh(true);
@@ -151,24 +187,31 @@ function reflect(){
  }
  if(state)shopping();else{$('shopping').replaceChildren();$('list').replaceChildren();$('reviews').replaceChildren()}
 
- const linked=!!state&&!demo();
+ const linked=cloud();
+ $('deviceBar').hidden=!state||demo();
+ let count=0;try{count=localRead().items.length}catch{}
+ $('deviceMsg').textContent=device()?'Saved in this browser only. Download a backup before clearing site data. Connect GitHub for printer deductions and the shared queue.':count?count+' separate browser entries. Copy new balances to GitHub to track future prints.':'Shared inventory on GitHub. If saving fails, use browser inventory.';
+ $('switchStore').textContent=device()?(window.store.hasLogin()?'Open GitHub inventory':'Connect GitHub'):'Browser inventory';
+ $('transfer').hidden=!linked||!count;
+ $('refresh').hidden=!linked;
+
  $('connect').textContent=linked?'✓ Connected':'Connect GitHub';
  $('connect').title=linked?'GitHub connection settings':'Connect GitHub';
  $('connect').style.color=linked?'#107350':'';
  $('status').classList.toggle('ok',!!state&&!demo());$('status').textContent=linked?(window.store.remembered()?'Remembered':'This tab only'):state?state.mode:'Disconnected';
  const s=state?.sync;
- document.querySelector('footer').innerHTML=icon('info',16)+'<span>'+(demo()?'Demo data is read-only. No inventory changes will be saved.':state?'Balances use estimated print weights. Verify uncertain jobs against the physical stock.':'Your inventory stays in your private GitHub repository.')+'</span>';
- showPage(state&&!demo()?sessionStorage.getItem('tracker-page')==='queue':false,activity)
+ document.querySelector('footer').innerHTML=icon('info',16)+'<span>'+(demo()?'Demo data is read-only. No inventory changes will be saved.':device()?'Browser inventory is separate from GitHub. Update weights manually here.':state?'Balances use estimated print weights. Verify uncertain jobs against the physical stock.':'Your inventory stays in your private GitHub repository.')+'</span>';
+ showPage(cloud()?sessionStorage.getItem('tracker-page')==='queue':false,activity)
 }
 async function refresh(connect=false){
  if(busy||$('modal').open)return;lock(true);error('error');
- try{if(connect){await window.store.connect(!!state&&!demo());if(!window.store.hasLogin())return}state=await window.store.load()}
- catch(e){state=null;error('error',e.message)}
+ try{if(connect){await window.store.connect(cloud());if(!window.store.hasLogin())return}state=await window.store.load();localStorage.removeItem('filament.preferLocal')}
+ catch(e){if(!state)localMode();error('error','GitHub sync unavailable. '+e.message)}
  finally{reflect();lock(false)}
 }
 let polling=false;
 function canPoll(){
- return !!state&&!demo()&&!busy&&!document.hidden&&!document.querySelector('dialog[open]')&&!document.activeElement?.matches('input,select,textarea,[contenteditable]')
+ return cloud()&&!busy&&!document.hidden&&!document.querySelector('dialog[open]')&&!document.activeElement?.matches('input,select,textarea,[contenteditable]')
 }
 async function poll(){
  if(polling||!canPoll())return;
@@ -192,10 +235,10 @@ const ordinal=n=>n+(['th','st','nd','rd'][n%100>=11&&n%100<=13?0:n%10]||'th');
 const queues=['neal','rnd','either'];
 const queueName=k=>k==='either'?'Unassigned':names[k];
 function showPage(q,a=false){
- queueOpen=!!(q&&state&&!demo());activity=a;
- if(state&&!demo())sessionStorage.setItem('tracker-page',queueOpen?'queue':'stock');
+ queueOpen=!!(q&&cloud());activity=a;
+ if(cloud())sessionStorage.setItem('tracker-page',queueOpen?'queue':'stock');
  $('queuePage').hidden=!queueOpen;$('stockPage').hidden=queueOpen;
- $('queueTab').hidden=!state||demo();
+ $('queueTab').hidden=!cloud();
  $('queueTab').classList.toggle('active',queueOpen);
  $('inventory').classList.toggle('active',!queueOpen&&!activity);
  $('activity').classList.toggle('active',!queueOpen&&activity);
@@ -267,7 +310,8 @@ $('close').onclick=()=>$('modal').close();$('modal').oncancel=e=>{if(busy)e.prev
 $('add').onclick=()=>open('add');$('list').onclick=e=>{const b=e.target.closest('[data-action]');if(!b||busy)return;if(b.dataset.action==='clear'){clear();render();return}open(b.dataset.action,state.items.find(i=>i.id===b.closest('[data-id]')?.dataset.id))};
 const grams=(name,value='',min=0)=>`<input required type="number" inputmode="decimal" step="any" min="${min}" name="${name}" value="${esc(value)}" placeholder="e.g. 1000">`;
 function open(action,item){
- if(!state||demo()||busy||(!item&&action!=='add'))return;
+ if(!state||busy||(!item&&action!=='add'))return;
+ if(demo()){localMode();if(!device())return;action='add';item=null}
  const other=loc==='neal'?'rnd':'neal',name=item?item.material+' · '+item.color:'',form=$('form'),modal=$('modal');
  const [title,submit]={add:['Add filament','Add filament'],edit:['Edit filament','Save changes'],move:['Move filament','Move filament'],adjust:['Adjust stock','Save adjustment'],remove:['Remove filament?','Remove']}[action];
  $('modalTitle').textContent=title;error('formError');
@@ -286,9 +330,19 @@ function open(action,item){
  if(action==='move')body+='<p>Move the full balance to <strong>'+names[other]+'</strong>? Future matching prints will use the new location.</p>';
  if(action==='remove')body+='<p>This removes the entry and its remaining balance. Past activity stays in the log.</p>';
  }
+ if(action==='add')body=body.replace(/^<p>.*?<\/p>/,'<label>Printer<select name="destination"><option value="neal">Neal’s printer · P1S</option><option value="rnd">R&amp;D · H2D</option></select></label>');
+ if(device())body='<small>Saving in this browser only</small>'+body;
  form.innerHTML=body+`<div class="actions">${action==='edit'?'<button class="danger" type="button" id="remove" style="margin-right:auto">Remove</button>':''}<button type="button" id="cancel">Cancel</button><button type="submit" class="${action==='remove'?'danger':'primary'}">${submit}</button></div>`;
  $('cancel').onclick=()=>modal.close();if($('remove'))$('remove').onclick=()=>open('remove',item);
  const fields=form.elements;
+ if(fields.destination){
+   fields.destination.value=loc;
+   fields.destination.onchange=()=>{
+     const values=new FormData(form);
+     loc=fields.destination.value;sessionStorage.setItem('location',loc);render();open('add');
+     for(const k of ['material','brand','color','hex','swatch','grams'])form.elements[k].value=values.get(k);
+   }
+ }
  if(fields.material){
    const choices=(state.presets||[]).filter(x=>x.location===loc);
    if(choices.length){
@@ -299,6 +353,12 @@ function open(action,item){
      select.onchange=()=>{const x=choices[select.value];if(x){fields.material.value=x.material;fields.hex.value=fields.swatch.value=x.hex}};
      label.append(select);form.insertBefore(label,fields.material.parentElement);
    }
+ }
+ if(fields.swatch&&!item){
+   const colours={black:'000000',white:'ffffff',red:'ff0000',blue:'0000ff',green:'008000',yellow:'ffff00',orange:'ffa500',purple:'800080',pink:'ffc0cb',grey:'808080',gray:'808080',brown:'a52a2a',silver:'c0c0c0',gold:'ffd700'};
+   let manual=false;
+   for(const el of [fields.hex,fields.swatch,form.querySelector('select:not([name=destination])')])el?.addEventListener('input',()=>manual=true);
+   fields.color.oninput=()=>{const c=colours[fields.color.value.trim().toLowerCase()];if(!manual&&typeof c==='string')fields.hex.value=fields.swatch.value='#'+c};
  }
  if(fields.swatch){fields.swatch.oninput=()=>fields.hex.value=fields.swatch.value;fields.hex.oninput=()=>{if(/^#?[a-f\d]{6}$/i.test(fields.hex.value))fields.swatch.value='#'+fields.hex.value.slice(-6)}}
  form.onsubmit=async e=>{
@@ -321,19 +381,31 @@ function open(action,item){
  if(next.some(x=>x.location===i.location&&x.material.trim().toLowerCase()===i.material.trim().toLowerCase()&&x.hex.toLowerCase()===i.hex.toLowerCase()))throw Error('That material and printer colour already exist here. Combine matching rolls using Adjust stock so prints have one balance to deduct from.');
  next.push(i)
  }
- lock(true);$('modalTitle').textContent='Saving…';state=await window.store.save(state,next,{...event,text});modal.close();clear();reflect();toast('Inventory updated')
- }catch(err){$('modalTitle').textContent=title;error('formError',err.message)}finally{lock(false)}
+ lock(true);$('modalTitle').textContent='Saving…';const local=device();
+ const saved=local?localWrite(state,next,{...event,text}):await window.store.save(state,next,{...event,text});
+ if(action==='add'&&!saved.items.some(x=>x.id===i.id))throw Error('Save not yet confirmed. Refresh GitHub before trying again.');
+ state=saved;modal.close();activity=false;clear();reflect();toast(local?'Saved in this browser':'Saved to GitHub')
+ }catch(err){$('modalTitle').textContent=title;error('formError',err.message);
+ if(cloud()&&action==='add'&&$('modalTitle').textContent===title&&/GitHub|fetch|network|confirmed|timeout/i.test(err.message)){
+   error('formError','GitHub save unconfirmed. Check shared stock before retrying. '+err.message);
+   const b=document.createElement('button');b.type='button';b.textContent='Save in this browser instead';
+   b.onclick=()=>{localMode();if(device())form.requestSubmit()};$('formError').append(document.createElement('br'),b)
+ }
+ modal.scrollTop=0}finally{lock(false)}
  };
- if(!modal.open)modal.showModal();form.querySelector('input,select')?.focus()
+ if(!modal.open)modal.showModal();modal.scrollTop=0;form.querySelector('input,select')?.focus()
 }
 async function start(){
  lock(true);$('landing').hidden=true;document.querySelector('nav').hidden=true;$('refresh').hidden=true;
  const ready=await window.store.restore();
  lock(false);
- if(ready)await refresh();else reflect()
+ sessionStorage.setItem('tracker-page','stock');
+ if(ready&&localStorage.getItem('filament.preferLocal')!=='yes'&&new URLSearchParams(location.search).get('mode')!=='local')await refresh();else localMode();
+ if(location.hash==='#add'&&state){history.replaceState(null,'',location.pathname+'?v=browser2');open('add')}
 }
 start();
 })();
 </script>
 </body></html>
+
 
