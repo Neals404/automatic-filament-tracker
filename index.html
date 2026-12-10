@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ePFsqZuBxLuJRd1LphQcizCDuNID2RgTpmmGNJ7cNPw='; connect-src https://api.github.com; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fcfcfa"><title>Automatic Filament Tracker</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-+tTsH1rEJUmnbGlycRlHX9CpyODfpb0tvgRu/hS0z0A='; connect-src https://api.github.com; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fcfcfa"><title>Automatic Filament Tracker</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f9fb;color:#19202e;font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--blue:#254fee;--muted:#626e7e;--line:#dee2e9}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);border-radius:9px;background:white;font-weight:600;font-size:14px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}button:hover{background:#f0f3f9}button:disabled{opacity:.5;cursor:default}button.primary{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 2px 5px #1637ab26}button.primary:hover{background:#163dc9}button.plain{border-color:transparent;background:transparent;color:var(--muted)}button.plain:hover{background:#eef1f7;color:#161b27}svg{vertical-align:middle;flex:none}header{background:white;border-bottom:1px solid var(--line)}.wrap{max-width:1160px;margin:auto;padding:0 32px}.flex,.actions{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.bar{min-height:70px}.logo{font-size:25px;letter-spacing:-1.3px;font-weight:800;gap:9px;margin-right:24px}nav{display:flex;align-self:stretch;gap:18px}nav button{border:none;border-bottom:3px solid transparent;border-radius:0;padding:3px 6px 0;color:var(--muted)}nav button.active{color:var(--blue);border-color:currentColor}.right{margin-left:auto}.status{font-size:12px;color:var(--muted)}.status:before{content:'';display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#929ba7}.status.ok:before{background:#189763}.heading{margin:34px 0 23px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.35px;line-height:1.22}h2{font-size:21px;letter-spacing:-.65px}h3{font-size:18px;letter-spacing:-.35px}p,small,.muted{color:var(--muted)}.heading p{margin-top:5px}.locations,.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.locations button{white-space:normal;justify-content:flex-start;text-align:left;border-radius:14px;padding:16px 19px;gap:15px;font-size:17px;letter-spacing:-.25px}.locations small{display:block;font-size:13px;font-weight:400;letter-spacing:0}.locations button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:#eff4ff}.dot{border:1px solid #c4cad3;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;color:white}.locations [aria-pressed=true] .dot{background:var(--blue);border-color:var(--blue)}.panel{border:1px solid var(--line);border-radius:16px;background:white;box-shadow:0 2px 5px #18203304;overflow:hidden;margin-top:20px}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:21px 0}.stat{padding:0 25px;border-left:1px solid var(--line)}.stat:first-child{border:none}.label{display:flex;align-items:center;gap:8px;color:#515d70;font-weight:500;font-size:14px}.number{font-size:30px;font-weight:650;letter-spacing:-1px;line-height:1.2;margin-top:8px;font-variant-numeric:tabular-nums}.number small{font-weight:500;font-size:16px;letter-spacing:0}.number .hint{font-size:12px;margin-left:8px}.toolbar{padding:19px 23px;border-bottom:1px solid #e9ecf1}.toolbar .actions{gap:8px}.search{position:relative}.search svg{position:absolute;left:12px;top:11px;color:var(--muted)}input,select{font-size:14px;border:1px solid #d5dae3;border-radius:9px;background:white;padding:9px 12px;width:100%;min-width:0}.search input{padding-left:38px;width:215px}.toolbar select{width:auto;max-width:150px}.empty{text-align:center;padding:26px 20px 38px}.art{width:285px;max-width:100%;display:block;margin:0 auto 5px}.empty h3{font-size:21px}.empty p{margin:6px auto 18px;font-size:14px;max-width:370px}.row{padding:16px 22px;border-bottom:1px solid #edf0f4;display:grid;grid-template-columns:minmax(160px,1.4fr) 1fr 1fr auto;gap:12px;align-items:center}.row:last-child{border:0}.row strong,.entry{overflow-wrap:anywhere}.row small{display:block}.chip{font-size:12px;background:#ebf8f1;color:#11774c;border-radius:20px;padding:5px 10px;width:max-content;font-weight:600}.critical{background:#fff4db;color:#945800}.reorder{background:#ffebed;color:#bc243b}.row .actions{gap:5px}.icon{padding:9px}.entry{padding:17px 23px;border-bottom:1px solid #edf0f4}.entry:last-child{border:0}.entry small{display:block;margin-top:4px}footer{padding:20px 0 36px;font-size:13px;color:var(--muted)}dialog{width:min(460px,94vw);padding:23px;border:none;border-radius:18px;color:inherit;box-shadow:0 20px 80px #111a3340}dialog::backdrop{background:#121a2966}form{display:grid;gap:15px;margin-top:15px}form label{display:grid;gap:5px;font-size:13px;font-weight:600}form input,form select{font-weight:400;font-size:16px}input[type=color]{height:44px;padding:4px}dialog .actions{justify-content:flex-end;flex-wrap:wrap}.danger{color:#b52232}.error{margin:12px 0;border-radius:8px;background:#fff0ef;color:#942633;padding:12px;overflow-wrap:anywhere}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:11px 18px;color:white;background:#182233;border-radius:10px;z-index:2}.compact{display:none}[hidden]{display:none!important}:focus-visible{outline:3px solid #779dff;outline-offset:2px}
 @media(max-width:850px){.wrap{padding:0 20px}.stat{padding:0 15px}.number .hint{display:block;margin:3px 0 0}.status{display:none}.row{grid-template-columns:1.3fr .7fr .8fr auto}.row .wide{display:none}.bar{gap:5px}}
@@ -68,7 +68,7 @@ body{background:#f5f7fb;color:#182236}.wrap{max-width:1200px}.bar{min-height:76p
 </div></div><footer class="flex"><span id="info"></span>Stock is measured in grams. Low stock appears first.</footer>
 </main>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="flex between"><h2 id="modalTitle"></h2><button id="close" class="plain icon" data-icon="x" aria-label="Close"></button></div><form id="form"></form><div role="alert" id="formError" class="error" hidden></div></dialog><div id="toast" role="status" class="toast" hidden></div>
-<script src="calc.js"></script><script src="sync.js?v=queue1"></script><script src="queue.js?v=1"></script>
+<script src="calc.js"></script><script src="sync.js?v=remember2"></script><script src="queue.js?v=1"></script>
 <script>
 'use strict';
 (()=>{
@@ -132,7 +132,7 @@ function render(){
  $('listTitle').textContent=activity?'Recent changes':'Filaments';$('filters').hidden=activity||!state;$('stats').hidden=activity||!state;$('reviews').hidden=true;
  const items=state.items.filter(i=>i.location===loc),events=state.events.filter(e=>e.location===loc||e.otherLocation===loc),reviews=state.review.filter(r=>r.location===loc||!names[r.location]),total=items.reduce((s,i)=>s+i.grams,0);
  $('stats').innerHTML=[['weight','#254fee','Total weight',fmt(total/1000)+' <small>kg</small>'],['spool','#254fee','Filaments',items.length],['alert','#d98a06','Critical',items.filter(i=>tier(i.grams)==='critical').length+'<small class="hint">150 to &lt;400 g</small>'],['cart','#df3c47','Reorder',items.filter(i=>tier(i.grams)==='reorder').length+'<small class="hint">&lt;150 g</small>']].map(([ic,c,t,v])=>`<div class="stat"><div class="label">${icon(ic,19,c)}${t}</div><div class="number">${v}</div></div>`).join('');
- if(reviews.length){$('reviews').hidden=false;$('reviews').innerHTML='<div class="entry"><strong>Prints to review</strong><small>Record the actual usage, then mark each print handled in GitHub sync.</small></div>'+reviews.map(r=>'<div class="entry">'+esc(r.text)+'</div>').join('')}
+ if(reviews.length){$('reviews').hidden=false;$('reviews').innerHTML='<div class="entry"><strong>Prints to review</strong><small>Record the actual usage, then mark each print handled under Connected.</small></div>'+reviews.map(r=>'<div class="entry">'+esc(r.text)+'</div>').join('')}
  if(activity){$('list').innerHTML=events.length?events.map(e=>`<div class="entry">${esc(e.text)}<small>${esc(date(e.at))}</small></div>`).join(''):'<div class="empty"><h3>No changes yet</h3><p>Inventory changes for this printer will appear here.</p></div>';return}
  if(!items.length){$('list').innerHTML=`<div class="empty">${art()}<h3>Add your first filament</h3><p>Enter the material, colour and remaining weight for your Bambu Lab ${models[loc]}.</p><button class="primary" data-action="add">${icon('plus')} Add filament</button></div>`;return}
  const q=$('search').value.trim().toLowerCase(),f=$('filter').value;
@@ -151,14 +151,18 @@ function reflect(){
  }
  if(state)shopping();else{$('shopping').replaceChildren();$('list').replaceChildren();$('reviews').replaceChildren()}
 
- $('status').classList.toggle('ok',!!state&&!demo());$('status').textContent=state?state.mode:'Disconnected';
+ const linked=!!state&&!demo();
+ $('connect').textContent=linked?'✓ Connected':'Connect GitHub';
+ $('connect').title=linked?'GitHub connection settings':'Connect GitHub';
+ $('connect').style.color=linked?'#107350':'';
+ $('status').classList.toggle('ok',!!state&&!demo());$('status').textContent=linked?(window.store.remembered()?'Remembered':'This tab only'):state?state.mode:'Disconnected';
  const s=state?.sync;
  document.querySelector('footer').innerHTML=icon('info',16)+'<span>'+(demo()?'Demo data is read-only. No inventory changes will be saved.':state?'Balances use estimated print weights. Verify uncertain jobs against the physical stock.':'Your inventory stays in your private GitHub repository.')+'</span>';
  showPage(state&&!demo()?sessionStorage.getItem('tracker-page')==='queue':false,activity)
 }
 async function refresh(connect=false){
  if(busy||$('modal').open)return;lock(true);error('error');
- try{if(connect){await window.store.connect();if(!sessionStorage.getItem('spool-key'))return}state=await window.store.load()}
+ try{if(connect){await window.store.connect(!!state&&!demo());if(!window.store.hasLogin())return}state=await window.store.load()}
  catch(e){state=null;error('error',e.message)}
  finally{reflect();lock(false)}
 }
@@ -322,7 +326,14 @@ function open(action,item){
  };
  if(!modal.open)modal.showModal();form.querySelector('input,select')?.focus()
 }
-reflect();lock(false);if(sessionStorage.getItem("spool-key"))refresh();
+async function start(){
+ lock(true);$('landing').hidden=true;document.querySelector('nav').hidden=true;$('refresh').hidden=true;
+ const ready=await window.store.restore();
+ lock(false);
+ if(ready)await refresh();else reflect()
+}
+start();
 })();
 </script>
 </body></html>
+
